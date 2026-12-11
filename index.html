@@ -281,7 +281,7 @@ th.sortable{cursor:pointer;user-select:none;white-space:nowrap}th.sortable:hover
 .lback .bkh img{width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
 .lback .bkh div{display:flex;flex-direction:column;line-height:1.05;min-width:0}
 .lback .bkh small{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
-.lback .bkh b{font-family:var(--display);font-size:1.2rem;text-transform:uppercase}
+.lback .bkh b{font-family:var(--display);font-size:1.05rem;text-transform:uppercase;overflow-wrap:anywhere;line-height:1.05}
 .lback .bkh span{font-size:.66rem;opacity:.85}
 .lback .bkb{flex:1;background:linear-gradient(180deg,#fffdf6,#f3eee0);color:#14211a;border-radius:0 0 12px 12px;padding:8px 10px 22px;display:flex;flex-direction:column;gap:3px;overflow:auto}
 :root[data-theme="jornada"] .lback .bkb{background:linear-gradient(180deg,#1b221e,#121815);color:var(--ink)}
@@ -1531,7 +1531,7 @@ function livCard(p,opt={}){const [fn,ln]=splitName(p.name);const cap=CAPITANES[p
 function livBack(p){const [fn,ln]=splitName(p.name);const b=bestOf(p.name);let ns=0,hw=0,hd=0,hl=0;try{const at=allTime(p.name).rows;ns=at.length;at.forEach(r=>{hw+=r.w||0;hd+=r.d||0;hl+=r.l||0})}catch(e){}
   const j=(CLUBES.jug||{})[p.name];const c=j&&CLUBES.clubs?CLUBES.clubs[j[0]]:null,f=j&&CLUBES.feds?CLUBES.feds[j[1]]:null,L=CLUBES.logos||{};
   const row=(k,v)=>`<div class="bkr"><span>${k}</span><b>${v}</b></div>`;
-  return `<div class="livcard lback"><div class="bkh">${LOGOS[p.team]?`<img src="${LOGOS[p.team]}" alt="">`:""}<div><small>${esc(fn)}</small><b>${esc(ln||fn)}</b><span>${nmH(p.team)}</span></div></div>
+  return `<div class="livcard lback"><div class="bkh">${LOGOS[p.team]?`<img src="${LOGOS[p.team]}" alt="">`:""}<div><small>${fn}</small><b>${ln||fn}</b><span>${nmH(p.team)}</span></div></div>
    <div class="bkb">
     <div class="bkstats"><div><b>${fmt(p.hcp)}</b><small>Hándicap</small></div><div><b>${hw+hd+hl}</b><small>Partidos</small></div><div><b>${hw+hd+hl?Math.round(100*(2*hw+hd)/(2*(hw+hd+hl))):0}%</b><small>% puntos</small></div></div>
     ${row("Balance histórico G-E-P",`${hw}-${hd}-${hl}`)}
