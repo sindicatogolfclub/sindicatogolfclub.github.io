@@ -518,6 +518,9 @@ header #nav{order:2}
   #nav{grid-template-columns:repeat(7,1fr)!important}
   #nav a{font-size:.58rem!important}
 }
+
+.champ-polo{width:170px;height:170px;object-fit:cover;border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.12)}
+@media (max-width:700px){.champ-polo{width:100%;height:auto;aspect-ratio:1}}
 </style>
 </head>
 <body>
@@ -1734,7 +1737,7 @@ function vInicio(){
        <div style="flex:1;min-width:200px"><span class="k" style="font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--pink)">Campeón 2026 · Maglia rosa</span>
        <h2 style="font-size:clamp(1.8rem,5vw,2.8rem);line-height:1">${pl(ch.name)}</h2>
        <span class="muted">${nmH(ch.team)}${sub?` · ganó la final a ${nmH(sub.name)}`:""}</span></div>
-       <div style="width:90px">${POLO}</div></div></div>`:""}
+       <img class="champ-polo" src="img/maglia-rosa-2026.jpg" alt="Maglia rosa del campeón 2026 con el nombre de José M González bordado"></div></div>`:""}
   <div class="grid2" style="align-items:start">
     ${standWidget()}
     <div class="card" style="display:flex;flex-direction:column;gap:10px">
