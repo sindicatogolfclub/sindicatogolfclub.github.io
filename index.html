@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Liga Forberry Sindicato 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -594,19 +594,48 @@ header #nav{order:2}
  .fzone{margin-bottom:-78px;padding-bottom:78px}
 }
 
-/* Clasificación en móvil: todas las columnas accesibles */
+/* ---- Móvil: letra más contenida y clasificación compacta ---- */
+@media (max-width:700px){
+  header{padding-top:max(10px,env(safe-area-inset-top))!important}
+  :root:not([data-theme="jornada"]) h2,h2{font-size:1.25rem;line-height:1.15;letter-spacing:.04em}
+  :root:not([data-theme="jornada"]) h3,h3{font-size:.95rem}
+  :root:not([data-theme="jornada"]) .ligaban h2,.ligaban h2{font-size:1.05rem;line-height:1.1;letter-spacing:.04em}
+  .ligaban{align-items:center}
+  .ligaban img{height:34px!important}
+  .lb-k{font-size:.6rem;letter-spacing:.1em}
+  :root:not([data-theme="jornada"]) .subnav,.subnav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .subnav::-webkit-scrollbar{display:none}
+  :root:not([data-theme="jornada"]) .subnav a,.subnav a{flex:none;white-space:nowrap;font-size:.68rem;letter-spacing:.1em;padding:9px 10px}
+  .gl-head{gap:8px}
+  .gl-head .controls{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .gl-head .controls input,.gl-head .controls select{width:100%;min-width:0;font-size:16px;padding:8px 10px}
+  .gl-leg{font-size:.74rem;line-height:1.4}
+  .gl-leg .pill{font-size:.68rem;padding:1px 6px}
+  .gl-tab{padding:4px 0!important}
+  .gl-tab th{padding:8px 6px;font-size:.62rem!important;letter-spacing:.1em!important}
+  .gl-tab td{padding:7px 6px}
+  .gl-tab td.pos{width:34px;font-size:1rem}
+  .gl-tab td.pos>div{font-size:.62rem;line-height:1}
+  .gl-tab td.wmcell{min-width:0!important}
+  .gl-tab .tname{gap:8px;font-size:.88rem;line-height:1.2}
+  .gl-tab .tname img,.gl-tab .tname .ph{width:30px!important;height:30px!important;flex:none;font-size:.68rem!important}
+  .gl-tab .tname .small{font-size:.7rem}
+  .gl-tab td.pts{font-size:1.05rem;font-weight:700;text-align:right}
+  .gl-tab th.n,.gl-tab td.n{text-align:right;width:34px}
+}
+
+/* Clasificación en móvil: todas las columnas, jugador fijo a la izquierda */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .tablewrap{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .swipe-hint{display:none}
 @media (max-width:700px){
- .swipe-hint{display:block;margin:6px 0 -4px;font-size:.78rem;color:var(--muted);letter-spacing:.02em}
- .gtab table{font-size:.86rem}
- .gtab th,.gtab td{padding:8px 7px}
- .gtab td.wmcell{min-width:0!important;width:168px;max-width:168px;overflow:hidden}
- .gtab td.wmcell .tname{gap:8px}
- .gtab th:nth-child(1),.gtab td.pos{position:sticky;left:0;z-index:3;background:var(--surface,#fff);width:34px;min-width:34px}
- .gtab th:nth-child(2),.gtab td.wmcell{position:sticky;left:34px;z-index:2;background:var(--surface,#fff);box-shadow:6px 0 8px -6px rgba(0,0,0,.18)}
- .gtab thead th:nth-child(1),.gtab thead th:nth-child(2){z-index:4}
+ .swipe-hint{display:block;margin:6px 0 -4px;font-size:.76rem;color:var(--muted)}
+ .gl-tab td.wmcell{width:160px;max-width:160px;overflow:hidden}
+ .gl-tab th:nth-child(1),.gl-tab td.pos{position:sticky;left:0;z-index:3;background:var(--surface,#fff);min-width:34px}
+ .gl-tab th:nth-child(2),.gl-tab td.wmcell{position:sticky;left:34px;z-index:2;background:var(--surface,#fff);box-shadow:6px 0 8px -6px rgba(0,0,0,.18)}
+ .gl-tab thead th:nth-child(1),.gl-tab thead th:nth-child(2){z-index:4}
+ .gl-tab td{white-space:nowrap}
+ .gl-tab td.wmcell{white-space:normal}
 }
 </style>
 </head>
@@ -914,20 +943,20 @@ function simCard(){
 }
 function vGlobal(){
   const el=$("#v-global");
-  el.innerHTML=`<div class="row" style="justify-content:space-between"><h2>Clasificación global individual</h2>
+  el.innerHTML=`<div class="row gl-head" style="justify-content:space-between"><h2>Clasificación global individual</h2>
     <div class="controls"><input type="search" id="gq" placeholder="Buscar jugador" aria-label="Buscar jugador" value="${esc(gFilter.q)}">
     <select id="gt" aria-label="Filtrar por equipo"><option value="">Todos los equipos</option>${TEAM_NAMES.map(t=>`<option ${gFilter.team===t?"selected":""} value="${esc(t)}">${nmH(t)}</option>`).join("")}</select></div></div>
-    <p class="muted small" style="margin:0"><span class="pill t">1–32</span> cuadro por el título · <span class="pill c">33–64</span> cuadro de consolación · Esperado = puntos que corresponden a su hándicap según la tendencia de toda la liga.</p>
-    <p class="muted small" style="margin:0">▲▼ puestos ganados o perdidos en la última jornada (J${NJ}) · 🔥 3 o más victorias seguidas · ❄️ 3 o más derrotas seguidas</p>
-    <p class="swipe-hint">Desliza la tabla para ver todas las columnas →</p><div class="card tablewrap gtab"><table><thead><tr><th class="n">#</th><th>Jugador</th><th class="n">Gr.</th><th class="n">Hcp</th><th class="n">PJ</th><th class="n">G</th><th class="n">E</th><th class="n">P</th><th class="n">Pts</th><th class="n">% pts</th><th class="n">vs esperado</th><th>Forma</th><th>Play off</th><th class="n" title="Puesto en el Ranking SGC (todas las temporadas)">Ranking SGC</th></tr></thead>
+    <p class="muted small gl-leg" style="margin:0"><span class="pill t">1–32</span> cuadro por el título · <span class="pill c">33–64</span> cuadro de consolación · Esperado = puntos que corresponden a su hándicap según la tendencia de toda la liga.</p>
+    <p class="muted small gl-leg" style="margin:0">▲▼ puestos ganados o perdidos en la última jornada (J${NJ}) · 🔥 3 o más victorias seguidas · ❄️ 3 o más derrotas seguidas</p>
+    <p class="swipe-hint">Desliza la tabla para ver todas las columnas →</p><div class="card tablewrap gl-tab"><table><thead><tr><th class="n">#</th><th>Jugador</th><th class="n mh">Gr.</th><th class="n mh">Hcp</th><th class="n">PJ</th><th class="n mh">G</th><th class="n mh">E</th><th class="n mh">P</th><th class="n">Pts</th><th class="n mh">% pts</th><th class="n mh">vs esperado</th><th class="mh">Forma</th><th class="mh">Play off</th><th class="n mh" title="Puesto en el Ranking SGC (todas las temporadas)">Ranking SGC</th></tr></thead>
     <tbody id="gbody"></tbody></table></div>${simCard()}`;
   const draw=()=>{
     const q=gFilter.q.trim().toUpperCase();
     $("#gbody").innerHTML=PL.slice().sort((a,b)=>a.pos-b.pos).filter(p=>(!gFilter.team||p.team===gFilter.team)&&(!q||p.name.includes(q))).map(p=>`
       <tr class="click" data-p="${p.pos}" style="${p.pos===33?"border-top:3px solid var(--hi)":""}"><td class="pos" style="box-shadow:inset 4px 0 0 ${p.pos<=32?"var(--win)":p.pos<=64?"var(--hi)":"transparent"}">${p.pos}<div>${movBadge(p)}</div></td>
       <td class="wmcell" style="min-width:300px">${wm(p.team)}<span class="tname">${photo(p,40)}<span>${nmH(p.name)} ${hot(p)}<div class="small" style="font-weight:600;color:${TEAMS[p.team].c}">${nmH(p.team)}</div></span></span></td>
-      <td class="n">${p.g}</td><td class="n">${fmt(p.hcp)}</td><td class="n">${p.pj}</td><td class="n">${p.w}</td><td class="n">${p.d}</td><td class="n">${p.l}</td>
-      <td class="pts">${p.pts}</td><td class="n">${pct(p.eff)}</td><td class="n">${signed(p.vsExp)}</td><td>${chips(p.ms)}</td><td>${poLabel(p)}</td><td class="n">${rkBadge(p.name)}</td></tr>`).join("");
+      <td class="n mh">${p.g}</td><td class="n mh">${fmt(p.hcp)}</td><td class="n">${p.pj}</td><td class="n mh">${p.w}</td><td class="n mh">${p.d}</td><td class="n mh">${p.l}</td>
+      <td class="pts">${p.pts}</td><td class="n mh">${pct(p.eff)}</td><td class="n mh">${signed(p.vsExp)}</td><td class="mh">${chips(p.ms)}</td><td class="mh">${poLabel(p)}</td><td class="n mh">${rkBadge(p.name)}</td></tr>`).join("");
   };
   draw();
   const bindSim=()=>{const s=$("#simj");if(s)s.onchange=e=>{simJ=+e.target.value;$("#simcard").outerHTML=simCard();bindSim();$("#simcard").querySelectorAll("[data-p]").forEach(x=>x.onclick=()=>location.hash="jugador-"+x.dataset.p)}};bindSim();
