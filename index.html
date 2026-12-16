@@ -1882,7 +1882,7 @@ function vGaleria(){const el=$("#v-galeria");
   const years=[...new Set(GAL.map(g=>g.d.slice(0,4)).filter(Boolean))].sort().reverse();
   galList=galYear==="todas"?GAL:GAL.filter(g=>g.d.startsWith(galYear));
   const groups=[];galList.forEach((g,i)=>{const k=g.d.slice(0,7);let gr=groups.at(-1);if(!gr||gr.k!==k){gr={k,items:[]};groups.push(gr)}gr.items.push([g,i])});
-  const lbl=k=>{const [y,m]=k.split(":");return m?`${MESES.at(+m-1)} ${y}`:"Sin fecha"};
+  const lbl=k=>{const [y,m]=k.split(":");return m?`${MESES.at(+m-1)} ${y}`:(y||"Sin fecha")};
   el.innerHTML=`<div class="gal-head"><span class="eyebrow">Galería</span><h2>Momentos del Sindicato</h2><p class="muted">${GAL.length} fotos de partidos, jornadas y encuentros del Sindicato.</p>
     <div class="gal-yrs" role="group" aria-label="Filtrar por año">${["todas",...years].map(y=>`<button type="button" data-galy="${y}" aria-pressed="${y===galYear}">${y==="todas"?"Todas":y}</button>`).join("")}</div></div>
     ${groups.map(gr=>`<div class="gal-grp"><h3 class="gal-m">${lbl(gr.k)}<span>${gr.items.length} fotos</span></h3><div class="gal-grid">${gr.items.map(([g,i])=>`<button type="button" class="gal-it" data-gali="${i}" style="aspect-ratio:${g.w}/${g.h}" aria-label="Ver foto ${i+1} de ${galList.length}"><img src="galeria/t/${g.f}.jpg" alt="" loading="lazy" decoding="async" width="${g.w}" height="${g.h}"></button>`).join("")}</div></div>`).join("")}`;
@@ -1895,7 +1895,7 @@ function galOpen(i){galIdx=(i+galList.length)%galList.length;const g=galList[gal
     lb.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)galOpen(galIdx+(dx<0?1:-1));sx=null});}
   const im=lb.querySelector("img");im.classList.remove("in");im.onload=()=>im.classList.add("in");im.src=`galeria/g/${g.f}.jpg`;
   const [y,m,d]=(g.d.slice(0,10)||"").split(":");
-  lb.querySelector("figcaption").textContent=`${galIdx+1} / ${galList.length}${m?` · ${+d} de ${MESES.at(+m-1)} de ${y}`:""}`;
+  lb.querySelector("figcaption").textContent=`${galIdx+1} / ${galList.length}${m?` · ${+d} de ${MESES.at(+m-1)} de ${y}`:(y?` · ${y}`:"")}`;
   lb.classList.add("on");document.body.style.overflow="hidden";
   const nx=galList[(galIdx+1)%galList.length];if(nx){const p=new Image();p.src=`galeria/g/${nx.f}.jpg`}}
 function galClose(){const lb=$("#gal-lb");if(lb){lb.classList.remove("on");document.body.style.overflow=""}}
