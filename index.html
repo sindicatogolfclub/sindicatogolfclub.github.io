@@ -1689,7 +1689,7 @@ function vInicio(){
   const ch=PL.find(p=>p.po&&p.po.campeon&&p.po.cuadro==="t");const sub=PL.find(p=>p.po&&p.po.cuadro==="t"&&p.po.ronda==="Final"&&!p.po.campeon);
   const lt=TSORT[0];
   el.innerHTML=`
-  <div class="chero"><div class="chs"><img src="img/hero.jpg" alt="Costa y playa de Mataleñas junto al campo, Santander"><img src="img/green-bahia.jpg" alt="Green de Mataleñas con la bahía de Santander" loading="lazy"><img src="img/next-tee.jpg" alt="Cartel Next Tee en Mataleñas con Santander al fondo" loading="lazy"><img src="img/bahia.jpg" alt="Calle de Mataleñas con la ciudad de Santander al fondo" loading="lazy"></div><div class="ch-t"><div class="ch-box"><h2>Sindicato<br>Golf Club</h2><div class="est">EST. 2021</div><div class="lema">Liga Forberry Sindicato · Mataleñas, Santander</div></div></div></div>
+  <div class="chero"><div class="chs"><img src="img/hero.jpg" alt="Costa y playa de Mataleñas junto al campo, Santander"><img src="img/green-bahia.jpg" alt="Green de Mataleñas con la bahía de Santander" loading="lazy"><img src="img/next-tee.jpg" alt="Cartel Next Tee en Mataleñas con Santander al fondo" loading="lazy"><img src="img/bahia.jpg" alt="Calle de Mataleñas con la ciudad de Santander al fondo" loading="lazy"></div><div class="ch-t"><div class="ch-box"><h2>Sindicato<br>Golf Club</h2><div class="est">EST. 2021</div></div></div></div>
   ${ch?`<div class="card champ" style="--tc:${TEAMS[ch.team].c}">
      <div class="crp" style="gap:18px;flex-wrap:wrap">${photo(ch,110)}
        <div style="flex:1;min-width:200px"><span class="k" style="font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--pink)">Campeón 2026 · Maglia rosa</span>
