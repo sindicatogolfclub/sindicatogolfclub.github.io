@@ -593,6 +593,21 @@ header #nav{order:2}
  .fz-bot{flex-direction:column;align-items:flex-start}
  .fzone{margin-bottom:-78px;padding-bottom:78px}
 }
+
+/* Clasificación en móvil: todas las columnas accesibles */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.tablewrap{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.swipe-hint{display:none}
+@media (max-width:700px){
+ .swipe-hint{display:block;margin:6px 0 -4px;font-size:.78rem;color:var(--muted);letter-spacing:.02em}
+ .gtab table{font-size:.86rem}
+ .gtab th,.gtab td{padding:8px 7px}
+ .gtab td.wmcell{min-width:0!important;width:168px;max-width:168px;overflow:hidden}
+ .gtab td.wmcell .tname{gap:8px}
+ .gtab th:nth-child(1),.gtab td.pos{position:sticky;left:0;z-index:3;background:var(--surface,#fff);width:34px;min-width:34px}
+ .gtab th:nth-child(2),.gtab td.wmcell{position:sticky;left:34px;z-index:2;background:var(--surface,#fff);box-shadow:6px 0 8px -6px rgba(0,0,0,.18)}
+ .gtab thead th:nth-child(1),.gtab thead th:nth-child(2){z-index:4}
+}
 </style>
 </head>
 <body>
@@ -904,7 +919,7 @@ function vGlobal(){
     <select id="gt" aria-label="Filtrar por equipo"><option value="">Todos los equipos</option>${TEAM_NAMES.map(t=>`<option ${gFilter.team===t?"selected":""} value="${esc(t)}">${nmH(t)}</option>`).join("")}</select></div></div>
     <p class="muted small" style="margin:0"><span class="pill t">1–32</span> cuadro por el título · <span class="pill c">33–64</span> cuadro de consolación · Esperado = puntos que corresponden a su hándicap según la tendencia de toda la liga.</p>
     <p class="muted small" style="margin:0">▲▼ puestos ganados o perdidos en la última jornada (J${NJ}) · 🔥 3 o más victorias seguidas · ❄️ 3 o más derrotas seguidas</p>
-    <div class="card tablewrap"><table><thead><tr><th class="n">#</th><th>Jugador</th><th class="n">Gr.</th><th class="n">Hcp</th><th class="n">PJ</th><th class="n">G</th><th class="n">E</th><th class="n">P</th><th class="n">Pts</th><th class="n">% pts</th><th class="n">vs esperado</th><th>Forma</th><th>Play off</th><th class="n" title="Puesto en el Ranking SGC (todas las temporadas)">Ranking SGC</th></tr></thead>
+    <p class="swipe-hint">Desliza la tabla para ver todas las columnas →</p><div class="card tablewrap gtab"><table><thead><tr><th class="n">#</th><th>Jugador</th><th class="n">Gr.</th><th class="n">Hcp</th><th class="n">PJ</th><th class="n">G</th><th class="n">E</th><th class="n">P</th><th class="n">Pts</th><th class="n">% pts</th><th class="n">vs esperado</th><th>Forma</th><th>Play off</th><th class="n" title="Puesto en el Ranking SGC (todas las temporadas)">Ranking SGC</th></tr></thead>
     <tbody id="gbody"></tbody></table></div>${simCard()}`;
   const draw=()=>{
     const q=gFilter.q.trim().toUpperCase();
