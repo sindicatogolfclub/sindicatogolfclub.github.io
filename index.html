@@ -470,18 +470,23 @@ header #nav{order:2}
 :root{color-scheme:light only}
 
 .chero .chs{position:absolute;inset:0}
-.chero .chs>*{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:chfade 35s infinite;transform-origin:50% 50%}
+.chero .chs>*{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:chfade 70s infinite;transform-origin:50% 50%}
+@keyframes chfade{0%{opacity:0;transform:scale(1.06)}2%{opacity:1}10%{opacity:1}12%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 .chero .chs>:nth-child(1){animation-delay:-1.4s}
 .chero .chs>:nth-child(2){animation-delay:5.6s}
 .chero .chs>:nth-child(3){animation-delay:12.6s}
 .chero .chs>:nth-child(4){animation-delay:19.6s}
-@keyframes chfade{0%{opacity:0;transform:scale(1.06)}4%{opacity:1}20%{opacity:1}24%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
-@keyframes chtext{0%{opacity:0}4%{opacity:1}78%{opacity:1}82%{opacity:0}100%{opacity:0}}
-.chero .ch-box{animation:chtext 35s infinite;animation-delay:-1.4s}
+.chero .chs>:nth-child(5){animation-delay:26.6s}
+.chero .chs>:nth-child(6){animation-delay:33.6s}
+.chero .chs>:nth-child(7){animation-delay:40.6s}
+.chero .chs>:nth-child(8){animation-delay:47.6s}
+.chero .chs>:nth-child(9){animation-delay:54.6s}
+.chero .chs>:nth-child(10){animation-delay:61.6s}
+@keyframes chtext{0%{opacity:0}2%{opacity:1}79%{opacity:1}81%{opacity:0}100%{opacity:0}}
+.chero .ch-box{animation:chtext 70s infinite;animation-delay:-1.4s}
 .chero .chg .chg-bg{filter:blur(28px) brightness(.7);transform:scale(1.15)}
 .chero .chg .chg-fg{object-fit:contain}
-.chero:after{animation:chtext 35s infinite;animation-delay:-1.4s}
-.chero .chs>:nth-child(5){animation-delay:26.6s}
+.chero:after{animation:chtext 70s infinite;animation-delay:-1.4s}
 @media (prefers-reduced-motion:reduce){.chero .ch-box{animation:none}}
 .chero .chs>:nth-child(1){opacity:1}
 @media (prefers-reduced-motion:reduce){.chero .chs>*{animation:none}.chero .chs>:not(:first-child){display:none}.chero:after{animation:none}}
@@ -1763,7 +1768,7 @@ function vInicio(){
   const ch=PL.find(p=>p.po&&p.po.campeon&&p.po.cuadro==="t");const sub=PL.find(p=>p.po&&p.po.cuadro==="t"&&p.po.ronda==="Final"&&!p.po.campeon);
   const lt=TSORT[0];
   el.innerHTML=`
-  <div class="chero"><div class="chs"><img src="img/hero.jpg" alt="Costa y playa de Mataleñas junto al campo, Santander"><img src="img/green-bahia.jpg" alt="Green de Mataleñas con la bahía de Santander" loading="lazy"><img src="img/next-tee.jpg" alt="Cartel Next Tee en Mataleñas con Santander al fondo" loading="lazy"><img src="img/bahia.jpg" alt="Calle de Mataleñas con la ciudad de Santander al fondo" loading="lazy"><div class="chg"><img class="chg-bg" src="img/liga-inaugural-2021.jpg" alt="" aria-hidden="true" loading="lazy"><img class="chg-fg" src="img/liga-inaugural-2021.jpg" alt="Foto de grupo de la Liga Inaugural 2021 del Sindicato Golf Club en Mataleñas" loading="lazy"></div></div><div class="ch-t"><div class="ch-box"><h2>Sindicato<br>Golf Club</h2><div class="est">EST. 2021</div></div></div></div>
+  <div class="chero"><div class="chs"><img src="img/hero.jpg" alt="Costa y playa de Mataleñas junto al campo, Santander"><img src="img/bunker.jpg" alt="Green y búnker de Mataleñas" loading="lazy"><img src="img/green-bahia.jpg" alt="Green de Mataleñas con la bahía de Santander" loading="lazy"><img src="img/green-mar.jpg" alt="Green de Mataleñas frente a la bahía" loading="lazy"><img src="img/next-tee.jpg" alt="Cartel Next Tee en Mataleñas con Santander al fondo" loading="lazy"><img src="img/tee.jpg" alt="Salida de Mataleñas" loading="lazy"><img src="img/bahia.jpg" alt="Calle de Mataleñas con la ciudad de Santander al fondo" loading="lazy"><img src="img/bunker-bahia.jpg" alt="Búnker de Mataleñas con la bahía y las playas al fondo" loading="lazy"><div class="chg"><img class="chg-bg" src="img/grupo-sgc.jpg" alt="" aria-hidden="true" loading="lazy"><img class="chg-fg" src="img/grupo-sgc.jpg" alt="Foto de grupo del Sindicato Golf Club en Mataleñas" loading="lazy"></div><div class="chg"><img class="chg-bg" src="img/liga-inaugural-2021.jpg" alt="" aria-hidden="true" loading="lazy"><img class="chg-fg" src="img/liga-inaugural-2021.jpg" alt="Foto de grupo de la Liga Inaugural 2021 del Sindicato Golf Club en Mataleñas" loading="lazy"></div></div><div class="ch-t"><div class="ch-box"><h2>Sindicato<br>Golf Club</h2><div class="est">EST. 2021</div></div></div></div>
   ${ch?`<div class="card champ champ-bg" style="--tc:${TEAMS[ch.team].c}" role="img" aria-label="Maglia rosa del campeón 2026 con el nombre bordado">
      <div class="crp" style="gap:18px;flex-wrap:wrap">${photo(ch,110)}
        <div style="flex:1;min-width:200px"><span class="k" style="font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--pink)">Campeón 2026 · Maglia rosa</span>
