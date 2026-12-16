@@ -533,6 +533,26 @@ header #nav{order:2}
 }
 
 .champ .lnk,.champ .lnk b,.champ h2 a{border-bottom:0!important;text-decoration:none!important;background-image:none!important}
+
+.tchamp{position:relative;overflow:hidden;min-height:300px;display:flex;align-items:center;cursor:pointer;border:0!important;border-radius:4px!important;padding:32px 36px!important;color:#fff;
+  background:linear-gradient(110deg,color-mix(in srgb,var(--tc) 92%,#000) 0%,var(--tc) 45%,color-mix(in srgb,var(--tc) 60%,#000) 100%)!important;box-shadow:0 18px 40px rgba(0,0,0,.14)!important;border-top:4px solid var(--hi)!important}
+.tchamp .tc-m{position:absolute;right:-60px;top:50%;width:520px;height:520px;transform:translateY(-50%) rotate(-8deg);object-fit:contain;opacity:.16}
+.tchamp .tc-l{position:absolute;right:6%;top:50%;transform:translateY(-50%);width:230px;height:230px;object-fit:contain;filter:drop-shadow(0 16px 30px rgba(0,0,0,.45));transition:transform .4s}
+.tchamp:hover .tc-l{transform:translateY(-50%) rotate(-5deg) scale(1.04)}
+.tchamp .tc-t{position:relative;z-index:1;max-width:60%;display:flex;flex-direction:column;gap:8px}
+.tchamp .tc-k{font-family:var(--serifcap);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:#f3dc95}
+.tchamp h2{color:#fff!important;font-size:clamp(2.2rem,5vw,3.6rem)!important;line-height:1;margin:0}
+.tchamp h2 a,.tchamp .lnk{color:inherit!important;border-bottom:0!important}
+.tchamp .tc-s{font-size:.95rem;opacity:.9}
+.tchamp .tc-r{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tchamp .tc-r .ph{box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+@media (max-width:700px){
+  .tchamp{min-height:480px;align-items:flex-end;padding:22px!important}
+  .tchamp .tc-l{top:30px;right:50%;transform:translateX(50%);width:180px;height:180px}
+  .tchamp:hover .tc-l{transform:translateX(50%)}
+  .tchamp .tc-m{top:-40px;right:-80px;transform:rotate(-8deg);width:380px;height:380px}
+  .tchamp .tc-t{max-width:100%}
+}
 </style>
 </head>
 <body>
@@ -1750,6 +1770,11 @@ function vInicio(){
        <h2 style="font-size:clamp(1.8rem,5vw,2.8rem);line-height:1">${pl(ch.name)}</h2>
        <span class="muted">${nmH(ch.team)}${sub?` · ganó la final a ${nmH(sub.name)}`:""}</span></div>
        </div></div>`:""}
+  ${lt?`<div class="card tchamp" style="--tc:${TEAMS[lt.name].c}" data-team-go="${TEAMS[lt.name].ab}" role="link" tabindex="0" aria-label="Ver el equipo ${esc(title(lt.name))}">
+     <img class="tc-m" src="${masc(lt.name)}" alt="" aria-hidden="true"><img class="tc-l" src="${LOGOS[lt.name]}" alt="Escudo de ${esc(title(lt.name))}">
+     <div class="tc-t"><span class="tc-k">Campeón por equipos 2026</span><h2>${nmH(lt.name)}</h2>
+       <span class="tc-s">${lt.pts} puntos · ${lt.w}-${lt.d}-${lt.l} en duelos${CAPITANES[lt.name]?` · capitán ${nmH(CAPITANES[lt.name])}`:""}</span>
+       <div class="tc-r">${PL.filter(p=>p.team===lt.name).map(p=>photo(p,40)).join("")}</div></div></div>`:""}
   <div class="grid2" style="align-items:start">
     ${standWidget()}
     <div class="card" style="display:flex;flex-direction:column;gap:10px">
@@ -1758,7 +1783,6 @@ function vInicio(){
       <a class="small lnk" href="#cronica" style="align-self:flex-end">Leer la crónica completa →</a>
     </div>
   </div>
-  <div class="card"><h3>Equipo líder</h3><div class="crp" style="margin-top:8px;cursor:pointer" data-team-go="${TEAMS[lt.name].ab}">${logo(lt.name,56)}<div><div class="big" style="font-family:var(--display);font-size:1.5rem;text-transform:uppercase">${nmH(lt.name)}</div><span class="muted small">${lt.pts} puntos · ${lt.w}-${lt.d}-${lt.l} en duelos · capitán ${CAPITANES[lt.name]?nmH(CAPITANES[lt.name]):"—"}</span></div></div></div>
   <div class="quick">${[["global","⛳","Clasificación"],["equipos","🛡️","Equipos"],["jugadores","👤","Jugadores"],["playoffs","🏆","Play offs"],["ranking","📈","Ranking SGC"],["records","🏅","Récords"],["sindicup","__SCLOGO__","SindiCup"],["campo","🏌️","Campo"],["tienda","🛍️","Tienda"],["members","🪪","Members Club"],["galeria","📷","Galería"]].map(([h,i,l])=>`<a href="#${h}"><span>${i==="__SCLOGO__"?`<img src="${SCLOGO25}" alt="" style="width:38px;height:38px;display:block">`:i}</span>${l}</a>`).join("")}</div>
   <div class="cband"><img src="img/next-tee.jpg" alt="Cartel Next Tee en el campo de Mataleñas con Santander al fondo" loading="lazy"><div class="cb-t"><span class="eyebrow" style="color:#e9d6a0">Nuestro campo</span><h2>Mataleñas</h2></div></div>`;
 }
