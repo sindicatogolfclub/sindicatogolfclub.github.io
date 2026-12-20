@@ -689,6 +689,21 @@ svg.chart{width:100%;height:auto;font-size:11px;fill:var(--muted)}
  .lres .lr-row{grid-template-columns:1fr auto 1fr;font-size:.84rem}.lr-r{grid-column:1/-1}
  svg.chart text{font-size:17px!important}
 }
+
+/* ---------- Compartir cromo ---------- */
+.bkbtns{display:flex;gap:8px;margin-top:auto}
+.bkbtns .bkgo{flex:1}
+.bkshare{border:1.5px solid var(--tc,#123d2b);background:transparent;color:var(--tc,#123d2b);border-radius:8px;padding:6px 10px;font:600 .74rem var(--body);cursor:pointer;white-space:nowrap}
+.bkshare:hover{background:var(--tc,#123d2b);color:#fff}
+#share-m{position:fixed;inset:0;z-index:200;background:rgba(8,20,14,.82);display:none;align-items:center;justify-content:center;padding:18px}
+#share-m.on{display:flex}
+.sm-box{position:relative;background:#0e3324;border-radius:10px;padding:18px;max-width:440px;width:100%;max-height:96vh;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.sm-img{display:flex;align-items:center;justify-content:center;min-height:200px;color:#fff}
+.sm-img img{width:100%;height:auto;max-height:62vh;object-fit:contain;border-radius:6px}
+.sm-b{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sm-b .l27-btn{font-size:.86rem;padding:9px 16px;cursor:pointer}
+.sm-n{margin:0;color:rgba(255,255,255,.75);font-size:.78rem;text-align:center;line-height:1.4}
+.sm-x{position:absolute;top:-14px;right:-10px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#0e3324;font-size:1.5rem;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -1142,7 +1157,7 @@ function ficha(p){
       <h2>${NOMBRE_COMPLETO[p.name]?esc(NOMBRE_COMPLETO[p.name])+star(p.name):nmH(p.name)}${(DATA.apodos||{})[p.name]?` <span class="muted" style="font-size:.6em;text-transform:none;font-weight:500">«${esc(DATA.apodos[p.name])}»</span>`:""}</h2>
       <div class="row" style="gap:8px">${PALMARES[p.name]?`<span class="pill pink">★ Campeón ${PALMARES[p.name].join(", ")}</span>`:""}${typeof SOCIOS!=="undefined"&&SOCIOS[p.name]?`<span class="pill">🪪 Socio nº ${SOCIOS[p.name].num}</span>`:""}${typeof CARGOS!=="undefined"&&CARGOS[p.name]?`<a class="pill" href="#directiva" style="text-decoration:none;background:var(--accent);color:var(--accent-ink)">🎖️ ${CARGOS[p.name]} del Sindicato</a>`:""}${CAPITANES[p.team]===p.name?`<span class="pill" style="background:#000;color:#c8ff3a">Ⓒ Capitán de ${nmH(p.team)}</span>`:""}${rookieOf(p.name)?`<a class="pill" href="#records" style="text-decoration:none;background:#e3f4ea;color:#1d6b43">🌱 Novato del año ${rookieOf(p.name)}</a>`:""}<span class="pill" title="Hándicap oficial RFEG consultado el 11/12/2026">Hándicap ${fmt(p.hcp)} · RFEG</span>${(DATA.lic||{})[p.name]?`<span class="pill" title="Número de licencia federativa (RFEG)">Licencia ${DATA.lic[p.name]}</span>`:""}<span class="pill">${p.pos}º global</span><a class="pill" href="#ranking" style="text-decoration:none">${rkOf(p.name)}º Ranking SGC</a><span class="pill">${p.gpos}º del grupo ${p.g}</span><span class="pill">${p.tpos}º de su equipo</span>${poLabel(p)}</div>
       ${clubFed(p.name)}
-      <div class="row" style="gap:10px"><a class="btn" href="#cara-a-cara" data-h2h="${p.pos}," style="text-decoration:none">Comparar cara a cara</a></div>
+      <div class="row" style="gap:10px"><a class="btn" href="#cara-a-cara" data-h2h="${p.pos}," style="text-decoration:none">Comparar cara a cara</a><button type="button" class="btn ghost" data-share="${p.pos}">${SHARE_ICO} Compartir cromo</button></div>
     </div>
   </div>
   <details class="card carnet-det"><summary>🪪 Carnet de socio</summary>${carnet(p.name)}</details>
@@ -1214,6 +1229,88 @@ function careerChart(n){
     g+=`<text x="${x(i)}" y="${H-22}" text-anchor="middle" style="font-weight:600">${o.y}</text><text x="${x(i)}" y="${H-8}" text-anchor="middle" style="font-size:10px">${o.g}º grupo${top?" · ★":""}</text>`;});
   return `<p class="small muted" style="margin:2px 0 6px">Porcentaje de puntos ganados en cada temporada con partidos directos y puesto en su grupo. En dorado, temporadas como campeón.</p><svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Porcentaje de puntos por temporada">${g}</svg>`;
 }
+
+
+/* ---------- Compartir cromo (imagen 1080x1350 para WhatsApp / Instagram) ---------- */
+const SHARE_ICO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>';
+const loadImg=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return `rgb(${f(r)},${f(g)},${f(b)})`}
+function fitText(c,t,max,size,font){let s=size;do{c.font=font.replace("{s}",s);if(c.measureText(t).width<=max)break;s-=4}while(s>20);return s}
+async function drawCromo(p){
+  const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+  try{await Promise.all(["700 120px Oswald","600 40px Oswald","600 30px 'Source Sans 3'","700 30px 'Source Sans 3'"].map(f=>document.fonts.load(f)))}catch(e){}
+  const strip=x=>String(x).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();const tc=TEAMS[p.team].c,[fn,ln]=splitName(p.name).map(strip),b=bestOf(p.name),cap=CAPITANES[p.team]===p.name;
+  const [ph,lg,ms,sg]=await Promise.all([loadImg(FOTOS[p.name]),loadImg(LOGOS[p.team]),loadImg(MASC[p.team]),loadImg(SGC_GREEN)]);
+  let hw=0,hd=0,hl=0;try{allTime(p.name).rows.forEach(r=>{hw+=r.w||0;hd+=r.d||0;hl+=r.l||0})}catch(e){}
+  const tot=hw+hd+hl, pc=tot?Math.round(100*(2*hw+hd)/(2*tot)):0;
+  // fondo
+  c.fillStyle="#f3f0e8";c.fillRect(0,0,W,H);
+  rr(c,40,40,W-80,H-80,44);c.save();c.clip();
+  let g=c.createLinearGradient(0,40,0,760);g.addColorStop(0,shade(tc,.18));g.addColorStop(1,shade(tc,-.25));c.fillStyle=g;c.fillRect(40,40,W-80,760);
+  if(ms){c.globalAlpha=.16;const r=Math.min(860/ms.width,620/ms.height);c.drawImage(ms,W/2-ms.width*r/2,90,ms.width*r,ms.height*r);c.globalAlpha=1}
+  g=c.createRadialGradient(W/2,420,40,W/2,420,520);g.addColorStop(0,"rgba(255,255,255,.18)");g.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g;c.fillRect(40,40,W-80,760);
+  c.fillStyle="#fbf9f3";c.fillRect(40,720,W-80,H-760);
+  c.restore();
+  // marco
+  c.lineWidth=14;c.strokeStyle=tc;rr(c,40,40,W-80,H-80,44);c.stroke();
+  c.lineWidth=4;c.strokeStyle="#d9b860";rr(c,62,62,W-124,H-124,32);c.stroke();
+  // ranking
+  rr(c,96,96,236,112,14);c.fillStyle="#0b0b0b";c.fill();c.lineWidth=4;c.strokeStyle="#d9b860";c.stroke();
+  c.fillStyle="#fff";c.textBaseline="alphabetic";c.textAlign="left";c.font="700 66px Oswald";c.fillText(rkOf(p.name)+"º",118,166);
+  c.font="600 22px Oswald";c.fillText("RANKING SGC",118,194);
+  if(lg){const s=150;c.save();c.shadowColor="rgba(0,0,0,.35)";c.shadowBlur=18;c.drawImage(lg,W-96-s,84,s,s);c.restore()}
+  // foto
+  const cx=W/2,cy=470,R=250;
+  c.save();c.shadowColor="rgba(0,0,0,.35)";c.shadowBlur=40;c.shadowOffsetY=14;c.beginPath();c.arc(cx,cy,R+16,0,7);c.fillStyle="#d9b860";c.fill();c.restore();
+  c.beginPath();c.arc(cx,cy,R+16,0,7);g=c.createLinearGradient(cx-R,cy-R,cx+R,cy+R);g.addColorStop(0,"#f6e3a1");g.addColorStop(.5,"#c9a03e");g.addColorStop(1,"#f1d68a");c.fillStyle=g;c.fill();
+  c.save();c.beginPath();c.arc(cx,cy,R,0,7);c.clip();c.fillStyle="#fff";c.fillRect(cx-R,cy-R,2*R,2*R);
+  if(ph){const k=Math.max(2*R/ph.width,2*R/ph.height);c.drawImage(ph,cx-ph.width*k/2,cy-ph.height*k/2,ph.width*k,ph.height*k)}
+  else{c.fillStyle=tc;c.fillRect(cx-R,cy-R,2*R,2*R);c.fillStyle="#fff";c.textAlign="center";c.font="700 200px Oswald";c.fillText(p.name.split(" ").filter(Boolean).slice(0,2).map(w=>w[0]).join(""),cx,cy+70)}
+  c.restore();
+  if(cap){c.beginPath();c.arc(cx+R*.72,cy-R*.72,46,0,7);c.fillStyle="#0b0b0b";c.fill();c.lineWidth=5;c.strokeStyle="#d9b860";c.stroke();c.fillStyle="#fff";c.textAlign="center";c.font="700 54px Oswald";c.fillText("C",cx+R*.72,cy-R*.72+20)}
+  // nombre
+  c.textAlign="center";c.fillStyle="#6c6a63";c.font="600 34px 'Source Sans 3'";c.fillText(fn.toUpperCase().split("").join(String.fromCharCode(8202)),cx,800);
+  const L=(ln||fn).toUpperCase();const fs=fitText(c,L,W-220,118,"700 {s}px Oswald");c.fillStyle="#141414";c.fillText(L,cx,800+fs*.98);
+  const ly=812+fs;c.fillStyle=tc;c.fillRect(150,ly,W-300,5);
+  c.fillStyle="#6c6a63";c.font="600 34px 'Source Sans 3'";c.fillText(strip(nmH(p.team)),cx,ly+52);
+  // cajas
+  const by=ly+86,bh=170,gap=22,bw=(W-200-2*gap)/3;
+  const box=(i,lab,val,sub,dark)=>{const x=100+i*(bw+gap);rr(c,x,by,bw,bh,22);c.fillStyle=dark?tc:"#efebe0";c.fill();
+    c.fillStyle=dark?"rgba(255,255,255,.85)":"#7a776e";c.font="700 22px 'Source Sans 3'";c.fillText(lab.toUpperCase(),x+bw/2,by+42);
+    c.fillStyle=dark?"#fff":"#141414";const vs=fitText(c,val,bw-30,76,"700 {s}px Oswald");c.fillText(val,x+bw/2,by+50+vs);
+    if(sub){c.fillStyle=dark?"rgba(255,255,255,.75)":"#8a877e";c.font="600 22px 'Source Sans 3'";c.fillText(sub,x+bw/2,by+bh-16)}};
+  box(0,"Hándicap",fmt(p.hcp),"RFEG",true);
+  box(1,"Mejor puesto",String(b.t).replace(/^🏆\s*/,""),b.y||"",false);
+  box(2,"% de puntos",pc+"%",tot?tot+" partidos":"",false);
+  // pie
+  const fy=H-112;c.strokeStyle="#d8d3c6";c.lineWidth=2;c.setLineDash([6,8]);c.beginPath();c.moveTo(110,fy-26);c.lineTo(W-110,fy-26);c.stroke();c.setLineDash([]);
+  if(sg)c.drawImage(sg,104,fy-6,64,64);
+  c.textAlign="left";c.fillStyle="#123d2b";c.font="700 28px Oswald";c.fillText("SINDICATO GOLF CLUB",182,fy+24);
+  c.fillStyle="#7a776e";c.font="600 22px 'Source Sans 3'";c.fillText("Liga Forberry Sindicato · Mataleñas",182,fy+52);
+  c.textAlign="right";c.fillStyle="#7a776e";c.font="600 22px 'Source Sans 3'";c.fillText("Socio desde",W-104,fy+18);
+  c.fillStyle="#141414";c.font="700 40px Oswald";c.fillText((SOCIOS[p.name]||{}).desde||"2026",W-104,fy+58);
+  return cv;
+}
+async function openShare(pos){
+  const p=PL.find(x=>x.pos===+pos);if(!p)return;
+  let m=$("#share-m");if(!m){m=document.createElement("div");m.id="share-m";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");document.body.appendChild(m);
+    m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-sm=x]"))m.classList.remove("on")});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")m.classList.remove("on")})}
+  m.innerHTML=`<div class="sm-box"><button type="button" class="sm-x" data-sm="x" aria-label="Cerrar">×</button><div class="sm-img"><span class="muted">Preparando el cromo…</span></div></div>`;m.classList.add("on");
+  const cv=await drawCromo(p);const blob=await new Promise(r=>cv.toBlob(r,"image/png"));
+  const fname="Cromo_SGC_"+title(p.name).replace(/[^\p{L}\p{N}]+/gu,"_")+".png";const url=URL.createObjectURL(blob);
+  const file=new File([blob],fname,{type:"image/png"});
+  const canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+  const txt=`Mi cromo del Sindicato Golf Club ⛳ sindicatogolfclub.github.io`;
+  m.querySelector(".sm-box").innerHTML=`<button type="button" class="sm-x" data-sm="x" aria-label="Cerrar">×</button>
+    <div class="sm-img"><img src="${url}" alt="Cromo de ${esc(title(p.name))}"></div>
+    <div class="sm-b">${canShare?`<button type="button" class="l27-btn" data-sm="share">${SHARE_ICO} Compartir</button>`:""}<a class="l27-btn${canShare?" ghost":""}" href="${url}" download="${fname}">Descargar imagen</a>
+    <a class="l27-btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">WhatsApp</a></div>
+    <p class="sm-n">${canShare?"Compartir abre WhatsApp, Instagram y el resto de apps de tu móvil.":"Descarga la imagen y súbela a WhatsApp o Instagram. En el móvil también puedes mantener pulsado el cromo para guardarlo."}</p>`;
+  const sb=m.querySelector("[data-sm=share]");if(sb)sb.onclick=async()=>{try{await navigator.share({files:[file],title:"Cromo Sindicato Golf Club",text:txt})}catch(e){}};
+}
+document.addEventListener("click",e=>{const s=e.target.closest("[data-share]");if(s){e.preventDefault();e.stopPropagation();openShare(s.dataset.share)}},true);
 
 /* ---------- Club y federación (consulta pública RFEG) ---------- */
 let CLUBES={};
@@ -1885,7 +1982,7 @@ function livBack(p){const [fn,ln]=splitName(p.name);const b=bestOf(p.name);let n
     ${c?row("Club",`${c[1]&&L[c[1]]?`<img src="${L[c[1]]}" alt="">`:""}${esc(c[0])}`):""}
     ${f?row("Federación",`${f[1]&&L[f[1]]?`<img src="${L[f[1]]}" alt="">`:""}${esc(f[0])}`):""}
     ${row("Socio desde",(SOCIOS[p.name]||{}).desde||"2026")}
-    <button type="button" class="bkgo" data-goto="${p.pos}">Ver ficha completa →</button>
+    <div class="bkbtns"><button type="button" class="bkgo" data-goto="${p.pos}">Ver ficha completa →</button><button type="button" class="bkshare" data-share="${p.pos}" aria-label="Compartir el cromo de ${esc(title(p.name))}">${SHARE_ICO} Compartir</button></div>
    </div><span class="bkhint">↺ Pulsa para girar</span></div>`}
 function bestOf(n){
   const rows=allTime(n).rows;let b=null;
