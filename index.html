@@ -756,6 +756,10 @@ svg.chart{width:100%;height:auto;font-size:11px;fill:var(--muted)}
 .champc .lback .bkb{background:linear-gradient(180deg,#fffaf0,#f3e5bf)!important}
 @media (max-width:700px){.champc .livcard .chband{position:absolute;left:0;right:0;top:66px;height:26px;z-index:2;display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#ffe9a6,#d4a937 55%,#a87c1c);box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6);font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:#2a1d04}.champc .livcard .ched{top:52px;font-size:.5rem}}
 @media (prefers-reduced-motion:reduce){.champc .livcard,.champc .livcard .foil{animation:none}}
+
+/* agentes libres */
+.livcard .fatag{position:absolute;left:8px;bottom:14px;z-index:2;background:rgba(255,255,255,.92);color:#3d4650;border:1.5px solid #9aa3ad;border-radius:8px;padding:3px 7px;font-family:var(--display);font-weight:700;font-size:.56rem;line-height:1.05;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.fapill{display:inline-block;background:#eef0f2;color:#4b5560;border:1px solid #cfd4d9;border-radius:999px;padding:1px 8px;font-size:.7rem;font-weight:600}
 </style>
 </head>
 <body>
@@ -1177,20 +1181,16 @@ function vJug(){
   if(exIdx!=null){ el.innerHTML=fichaEx(exIdx); return; }
   el.innerHTML=`<div class="row" style="justify-content:space-between"><h2>Cromos de jugadores</h2>
    <div class="controls"><input type="search" id="jq" placeholder="Buscar jugador" aria-label="Buscar jugador" value="${esc(jFilter.q)}">
-   <select id="jt" aria-label="Equipo"><option value="">Todos los equipos</option>${TEAM_NAMES.map(t=>`<option ${jFilter.team===t?"selected":""} value="${esc(t)}">${nmH(t)}</option>`).join("")}</select>
+   <select id="jt" aria-label="Equipo"><option value="">Todos los equipos</option>${TEAM_NAMES.map(t=>`<option ${jFilter.team===t?"selected":""} value="${esc(t)}">${nmH(t)}</option>`).join("")}<option value="AGENTE LIBRE" ${jFilter.team==="AGENTE LIBRE"?"selected":""}>Agentes libres</option></select>
    <select id="jg" aria-label="Grupo"><option value="">Todos los grupos</option>${Object.keys(GROUPS).sort().map(g=>`<option ${jFilter.g===g?"selected":""}>${g}</option>`).join("")}</select></div></div>
    <div class="livgrid" id="pgrid"></div>
-   <div class="row" style="justify-content:space-between;margin-top:10px"><h2>Jugadores de temporadas anteriores</h2><span class="muted small">Jugaron en 2023 o 2024 y no están en la liga de 2026</span></div>
-   <div class="pgrid" id="pgridx"></div>`;
+   <div class="row fa-head" style="justify-content:space-between;align-items:baseline;margin-top:22px"><h2>Agentes libres</h2><span class="muted small">Jugadores de temporadas anteriores sin equipo en 2026 · ordenados por Ranking SGC</span></div>
+   <div class="livgrid" id="pgridx"></div>`;
   const draw=()=>{const q=jFilter.q.trim().toUpperCase();
-    $("#pgrid").innerHTML=PL.slice().sort((a,b)=>rkNum(a.name)-rkNum(b.name)||a.pos-b.pos).filter(p=>(!jFilter.team||p.team===jFilter.team)&&(!jFilter.g||p.g===jFilter.g)&&(!q||p.name.includes(q))).map(p=>livCard(p)).join("")||`<p class="muted">Ningún jugador coincide con el filtro.</p>`};
-  const drawX=()=>{const q=jFilter.q.trim().toUpperCase();
-    $("#pgridx").innerHTML=EX.map((n,i)=>({n,i,t:allTime(n).t})).filter(x=>!jFilter.team&&!jFilter.g&&(!q||x.n.includes(q))).map(({n,i,t})=>`
-    <div class="pcard" data-x="${i}" style="--tc:var(--muted)" tabindex="0" role="button" aria-label="Ficha de ${esc(DISP(n))}">
-      ${exAv(n,92)}<span class="nm">${esc(DISP(n))}</span>
-      <span class="muted small">${allTime(n).rows.map(r=>r.y).join(" · ")} · hcp ${fmt(hcpSeries(n).slice(-1)[0].h)}</span>
-      <span class="row" style="gap:8px;justify-content:center">${CHAMP[n]?`<span class="pill alive">🏆 ${CHAMP[n]}</span>`:""}<b class="small">${t.w}-${t.d}-${t.l} · ${t.pts} pts</b></span>
-    </div>`).join("")||`<p class="muted">Ninguno coincide con el filtro.</p>`};
+    $("#pgrid").innerHTML=jFilter.team==="AGENTE LIBRE"?"":PL.slice().sort((a,b)=>rkNum(a.name)-rkNum(b.name)||a.pos-b.pos).filter(p=>(!jFilter.team||p.team===jFilter.team)&&(!jFilter.g||p.g===jFilter.g)&&(!q||p.name.includes(q))).map(p=>livCard(p)).join("")||`<p class="muted">Ningún jugador coincide con el filtro.</p>`};
+  const drawX=()=>{const q=jFilter.q.trim().toUpperCase();const show=(!jFilter.team||jFilter.team==="AGENTE LIBRE")&&!jFilter.g;
+    document.querySelector(".fa-head").style.display=show?"":"none";
+    $("#pgridx").innerHTML=show?(EX.map((n,i)=>i).sort((a,b)=>rkNum(EX[a])-rkNum(EX[b])).filter(i=>!q||EX[i].includes(q)).map(i=>livCard(exP(i),{sub:"Agente libre"})).join("")||`<p class="muted">Ninguno coincide con el filtro.</p>`):""};
   const draw0=draw; const drawAll=()=>{draw0();drawX()};
   drawAll();
   $("#jq").oninput=e=>{jFilter.q=e.target.value;drawAll()};
@@ -1283,6 +1283,10 @@ function careerChart(n){
 }
 
 
+
+/* ---------- Agentes libres (jugadores de temporadas anteriores) ---------- */
+TEAMS["AGENTE LIBRE"]={ab:"AL",c:"#7a8590"};
+function exP(i){const n=EX[i];const h=hcpSeries(n);return {name:n,team:"AGENTE LIBRE",hcp:h.length?h[h.length-1].h:0,pos:"x"+i,ex:i}}
 /* ---------- Compartir cromo (imagen 1080x1350 para WhatsApp / Instagram) ---------- */
 const SHARE_ICO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>';
 let DLNS=null;try{if(window.claude&&typeof window.claude.use==="function")window.claude.use("downloads").then(d=>{DLNS=d}).catch(()=>{})}catch(e){}
@@ -1294,7 +1298,7 @@ async function drawCromo(p){
   const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
   try{await Promise.all(["700 120px Oswald","600 40px Oswald","600 30px 'Source Sans 3'","700 30px 'Source Sans 3'","600 30px Cinzel"].map(f=>document.fonts.load(f)))}catch(e){}
   const strip=x=>String(x).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
-  const tc=TEAMS[p.team].c,[fn,ln]=splitName(p.name).map(strip),b=bestOf(p.name),cap=CAPITANES[p.team]===p.name;
+  const tc=(TEAMS[p.team]||{c:"#7a8590"}).c,[fn,ln]=splitName(p.name).map(strip),b=bestOf(p.name),cap=CAPITANES[p.team]===p.name;
   const chy=PALMARES[p.name];const SG=chy?"#1a140a":"#123d2b",SG2=chy?"#050403":"#0b2a1d",GO=chy?"#d4a937":"#c9a03e",GO2=chy?"#ffe9a6":"#f1d68a";
   const [ph,lg,sg]=await Promise.all([loadImg(FOTOS[p.name]),loadImg(LOGOS[p.team]),loadImg(SGC_GREEN)]);
   let hw=0,hd=0,hl=0;try{allTime(p.name).rows.forEach(r=>{hw+=r.w||0;hd+=r.d||0;hl+=r.l||0})}catch(e){}
@@ -1335,7 +1339,7 @@ async function drawCromo(p){
   c.textAlign="center";c.fillStyle="#6c6a63";c.font="600 34px 'Source Sans 3'";c.fillText(fn.toUpperCase(),cx,820);
   const L=(ln||fn).toUpperCase();const fs=fitText(c,L,W-220,112,"700 {s}px Oswald");c.fillStyle="#141414";c.fillText(L,cx,820+fs*.98);
   const ly=832+fs;c.fillStyle=GO;c.fillRect(150,ly,W-300,5);
-  c.font="600 32px 'Source Sans 3'";const tn=strip(nmH(p.team)),tw=c.measureText(tn).width;c.fillStyle=tc;c.beginPath();c.arc(cx-tw/2-20,ly+42,10,0,7);c.fill();c.fillStyle="#6c6a63";c.fillText(tn,cx+6,ly+53);
+  c.font="600 32px 'Source Sans 3'";const tn=p.ex!=null?"Agente libre":strip(nmH(p.team)),tw=c.measureText(tn).width;c.fillStyle=tc;c.beginPath();c.arc(cx-tw/2-20,ly+42,10,0,7);c.fill();c.fillStyle="#6c6a63";c.fillText(tn,cx+6,ly+53);
   // cajas
   const by=ly+84,bh=164,gap=22,bw=(W-200-2*gap)/3;
   const box=(i,lab,val,sub,dark)=>{const x=100+i*(bw+gap);rr(c,x,by,bw,bh,22);if(dark){const gg=c.createLinearGradient(x,by,x+bw,by+bh);gg.addColorStop(0,chy?"#2a210c":"#1b5a3f");gg.addColorStop(1,SG2);c.fillStyle=gg}else c.fillStyle=chy?"#f3e5bf":"#efebe0";c.fill();
@@ -1356,7 +1360,7 @@ async function drawCromo(p){
   return cv;
 }
 async function openShare(pos){
-  const p=PL.find(x=>x.pos===+pos);if(!p)return;
+  const p=String(pos)[0]==="x"?exP(+String(pos).slice(1)):PL.find(x=>x.pos===+pos);if(!p)return;
   let m=$("#share-m");if(!m){m=document.createElement("div");m.id="share-m";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");document.body.appendChild(m);
     m.addEventListener("click",e=>{if(e.target===m||e.target.closest("[data-sm=x]"))m.classList.remove("on")});
     document.addEventListener("keydown",e=>{if(e.key==="Escape")m.classList.remove("on")})}
@@ -1645,9 +1649,10 @@ function fichaEx(i){
   <div class="card fhead" style="--tc:var(--muted)">
     ${exAv(n,150)}
     <div style="display:flex;flex-direction:column;gap:10px">
-      <span class="muted">Jugador de temporadas anteriores</span>
+      <span class="muted">Agente libre · jugador de temporadas anteriores</span>
       <h2>${esc(DISP(n))}</h2>
-      <div class="row" style="gap:8px">${CHAMP[n]?`<span class="pill alive">🏆 Campeón ${CHAMP[n]}</span>`:""}<span class="pill">No juega en 2026</span><a class="pill" href="#ranking" style="text-decoration:none">${rkOf(n)}º Ranking SGC</a><span class="pill">Último hándicap ${fmt(s[s.length-1].h)}</span>${rows.map(r=>`<span class="pill">${r.y}: grupo ${r.g}, ${r.gpos}º</span>`).join("")}</div>
+      <div class="row" style="gap:8px">${CHAMP[n]?`<span class="pill alive">🏆 Campeón ${CHAMP[n]}</span>`:""}<span class="pill">Agente libre · no juega en 2026</span><a class="pill" href="#ranking" style="text-decoration:none">${rkOf(n)}º Ranking SGC</a><span class="pill">Último hándicap ${fmt(s[s.length-1].h)}</span>${rows.map(r=>`<span class="pill">${r.y}: grupo ${r.g}, ${r.gpos}º</span>`).join("")}</div>
+      <div class="row" style="gap:10px"><button type="button" class="btn ghost" data-share="x${i}">${SHARE_ICO} Compartir cromo</button></div>
     </div>
   </div>
   <details class="card carnet-det"><summary>🪪 Carnet de socio</summary>${carnet(n)}</details>
@@ -1812,7 +1817,7 @@ function vRank(){
       <label class="small" style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="rkOnly" ${rkOnly?"checked":""}> Solo jugadores en activo (2026)</label></div>
     <p class="note" style="margin:2px 0 8px">Cada columna de año muestra los puntos de esa temporada antes de aplicar el peso: fase regular más play off. Pasa el ratón por encima para ver el detalle. ★ = campeón. Pincha en las cabeceras para ordenar.</p>
     <div class="tablewrap"><table><thead><tr>${th("rk","#")}${th("n","Jugador"," ")}${RK_YEARS.map(y=>th(y,y)).join("")}${th("tot","Total")}${th("div","Divisor")}${th("avg","Media")}</tr></thead><tbody>
-    ${rows.map(r=>`<tr class="click" ${P[r.n]?`data-p="${P[r.n].pos}"`:`data-x="${EXI[r.n]}"`}><td class="pos">${r.rk}</td><td><span class="tname" style="font-weight:600">${av(r)}<span>${nmP(r.n)}${r.active?"":'<div class="muted small" style="font-weight:400">No juega en 2026</div>'}</span></span></td>${RK_YEARS.map(y=>cell(r,y)).join("")}<td class="n">${fmt(r.tot,1)}</td><td class="n muted small">${fmt(r.div,2)}</td><td class="pts">${fmt(r.avg,2)}</td></tr>`).join("")}
+    ${rows.map(r=>`<tr class="click" ${P[r.n]?`data-p="${P[r.n].pos}"`:`data-x="${EXI[r.n]}"`}><td class="pos">${r.rk}</td><td><span class="tname" style="font-weight:600">${av(r)}<span>${nmP(r.n)}${r.active?"":'<div class="muted small" style="font-weight:400"><span class="fapill">Agente libre</span></div>'}</span></span></td>${RK_YEARS.map(y=>cell(r,y)).join("")}<td class="n">${fmt(r.tot,1)}</td><td class="n muted small">${fmt(r.div,2)}</td><td class="pts">${fmt(r.avg,2)}</td></tr>`).join("")}
     </tbody></table></div>
   </div>
   <div class="grid2">
@@ -2344,7 +2349,7 @@ document.addEventListener("click",e=>{
   if(se){curS=se.dataset.season;location.hash="temporadas";if(location.hash==="#temporadas")route();return;}
   const xx=e.target.closest("[data-x]");
   if(xx&&!e.target.closest("a")){location.hash="ex-"+xx.dataset.x;return;}
-  const gt=e.target.closest("[data-goto]");if(gt){e.preventDefault();e.stopPropagation();const h="jugador-"+gt.dataset.goto;if(location.hash==="#"+h)route();else location.hash=h;window.scrollTo(0,0);return}
+  const gt=e.target.closest("[data-goto]");if(gt){e.preventDefault();e.stopPropagation();const gv=String(gt.dataset.goto);const h=gv[0]==="x"?"ex-"+gv.slice(1):"jugador-"+gv;if(location.hash==="#"+h)route();else location.hash=h;window.scrollTo(0,0);return}
   const fl=e.target.closest("[data-flip]");if(fl){if(!e.target.closest("a,select,input,button"))fl.classList.toggle("on");return}
   const t=e.target.closest("[data-p]");
   if(t&&!e.target.closest("a,select,input,button")){location.hash="jugador-"+t.dataset.p;}
