@@ -520,8 +520,8 @@ header #nav{order:2}
 @media (max-width:700px){
   .gal-grid{columns:2;column-gap:6px}.gal-it{margin-bottom:6px}
   #gal-lb .glb-p,#gal-lb .glb-n{top:auto;bottom:14px;transform:none}
-  #nav{grid-template-columns:repeat(7,1fr)!important}
-  #nav a{font-size:.58rem!important}
+  #nav{grid-template-columns:repeat(5,1fr)!important}
+  #nav a{font-size:.68rem!important}
 }
 
 .champ-polo{width:170px;height:170px;object-fit:cover;border-radius:4px;box-shadow:0 10px 26px rgba(0,0,0,.12)}
@@ -637,6 +637,58 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .gl-tab td{white-space:nowrap}
  .gl-tab td.wmcell{white-space:normal}
 }
+
+/* ---------- Renovación 2027 ---------- */
+#nav .nl-s{display:none}
+@media (max-width:700px){#nav .nl-l{display:none}#nav .nl-s{display:inline}}
+.l27{position:relative;margin:18px 0;border-radius:4px;overflow:hidden;background:linear-gradient(120deg,#0e3324 0%,#123d2b 55%,#1b5a3f 100%);color:#fff}
+.l27:before{content:"";position:absolute;inset:0;background:url(img/green-bahia.jpg) 70% 60%/cover;opacity:.22;mix-blend-mode:luminosity}
+.l27-in{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 34px;flex-wrap:wrap}
+.l27-k{font-family:var(--body);font-weight:700;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#e8c95a}
+.l27 h2{color:#fff!important;font-size:clamp(1.6rem,3.6vw,2.5rem)!important;margin:6px 0 6px;line-height:1.08}
+.l27 h2 span{color:#e8c95a}
+.l27 p{margin:0 0 16px;opacity:.88}
+.l27-b{display:flex;gap:10px;flex-wrap:wrap}
+.l27-btn{display:inline-block;padding:10px 22px;border-radius:999px;background:#e8c95a;color:#0e3324!important;font-weight:700;text-decoration:none!important;border:1.5px solid #e8c95a;font-size:.92rem}
+.l27-btn.ghost{background:transparent;color:#fff!important;border-color:rgba(255,255,255,.75)}
+.l27-c{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:150px;text-align:center}
+.l27-c b{font-family:var(--display);font-size:3.6rem;line-height:.9;color:#fff}
+.l27-c span{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.l27-c img{height:34px;background:#fff;border-radius:8px;padding:3px 8px;margin-top:8px}
+.lres .lr-row{display:grid;grid-template-columns:86px 1fr auto 1fr;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.lr-r{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lr-p{display:flex;align-items:center;gap:8px;min-width:0;cursor:pointer}
+.lr-p b{font-weight:700}
+.lr-v{font-size:.72rem;color:var(--muted)}
+.lr-next{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;background:var(--surface2,#f1efe8);border-radius:4px;font-size:.84rem}
+.lr-next span{color:var(--muted)}
+.news{margin:26px 0}
+.nw-h{margin:0 0 12px}
+.nw-g{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+.nw-c{display:flex;flex-direction:column;background:var(--surface,#fff);border:1px solid var(--line);border-radius:4px;overflow:hidden;text-decoration:none!important;color:inherit!important;transition:transform .2s,box-shadow .2s}
+.nw-c:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.nw-c.big{grid-row:span 2}
+.nw-i{aspect-ratio:16/9;overflow:hidden;background:#e9e6dd}
+.nw-c.big .nw-i{aspect-ratio:auto;flex:1;min-height:220px}
+.nw-i img{width:100%;height:100%;object-fit:cover;display:block}
+.nw-i.lg{display:flex;align-items:center;justify-content:center}
+.nw-i.lg img{width:auto;height:78%;object-fit:contain}
+.nw-t{padding:12px 14px 14px}
+.nw-t span{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--hi,#b8964a)}
+.nw-t b{display:block;font-family:var(--display);font-size:1.2rem;line-height:1.15;margin:4px 0 4px}
+.nw-c.big .nw-t b{font-size:1.6rem}
+.nw-t p{margin:0;font-size:.86rem;color:var(--muted);line-height:1.45}
+svg.chart{width:100%;height:auto;font-size:11px;fill:var(--muted)}
+@media (max-width:700px){
+ .l27-in{padding:24px 20px}
+ .l27-c{flex-direction:row;min-width:0;width:100%;justify-content:flex-start;gap:12px}
+ .l27-c b{font-size:2.6rem}.l27-c span br{display:none}
+ .l27-c img{margin:0 0 0 auto}
+ .nw-g{grid-template-columns:1fr 1fr}.nw-c.big{grid-column:1/-1;grid-row:auto}
+ .nw-c.big .nw-i{aspect-ratio:16/9;min-height:0}
+ .lres .lr-row{grid-template-columns:1fr auto 1fr;font-size:.84rem}.lr-r{grid-column:1/-1}
+ svg.chart text{font-size:17px!important}
+}
 </style>
 </head>
 <body>
@@ -647,13 +699,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   </div>
   <img class="hdr-wm" src="data:image/webp;base64,UklGRu4mAABXRUJQVlA4WAoAAAAQAAAA2wAA2gAAQUxQSDQmAAABoMf//zoned+tG7bRo7tLJERaQkCkOy3CoFuRVkxASWlFGgQDCUnpHDE6F7BkXXf3/uP3/X5/cYO/I2ICUNDbAsIrNu/2ybxfduz86+SJEydOnDyya9ea5TOGdqhTspAXXt0LVW/36dKj1x8m5NHYtJjbF3bM7tMkwv6qFVB+xHcHH2TRks74CxumvBFme0UKaDjmzxtptLgz5sSiDiVfeYr2XXErl+6asH9yI/urS+mxe2Po5rlnF7f1fxUp1e+feBaIrutfNfF4tfBsv+oZC9D84xNLvTpEfHLKxYI2bl1bz1eC+j8+Z4HsPDE0+GVna7UliwV31KdFX2qt9zlpYtaTR3H55jniXriMI+9PK/bSarItn8YnrOpXLTyseO3hu3LMiPmxd63iZV4bvvihYeSjCYVeSnU2ZtH4/BXlIG921LCchcUhLTIp3jDy5jD/l06JRWk0Mbk3lP3mu4xJ6Q3lhteNI093frn4vv+QZia2gd4fDMntA52Vn5hA529VXyLNjtPUvH4Qlu/YpY7I95gRP0Pr2XPt8e9aatDXaQKZNM7/JVFoYSaNTLwu2wJtsZ8Tybz9LTV4y6kvPkITvIUkc6dpvM+ZQp5q9VJ44yyNjJ5XuU6mKOc1TcnzFGYO0Phe0LcOAGxrKXS2BYCRJjFzfnCBF/htNg18PKckgK2iSG8AHr9RmlABABbo66Hp6BRxm2/lXlP3mkWeb17A1TpKA6+PKwJt3SzBagCokyvjdM0wXSllNZsoTY9Mp/KLk0smTf7h4HNdTJ/sWZC995z6L3wYDKH/kBeCMZpPqLhG866uqEAAhR9p1i7adzefyvGzKtmhjfg0Sg+5r2yBFbKCunNO9vOBsMioixSP0oxT2aDppuu8J4AaWSRzawHB9YcsOBSTJzpRE4qFF+Tq4Z2OBVS909R/wBvSvpT/rGniVJir6a/rig+AShkkHwVDXKxjluZAGNR7p+lh1iSPguidWBqYVk0WdEN2xg4g6Kosq7Zmqq7HoQBCHpA86SFBUwfJ+yWht79DD7mxUMEzKYeGLgcqL6gPACNliSUAoEuuZBEA2P/W5WgEAMtJph9dPaCCYA5J51Bo/Tsu2/PT234aLNHHY5UKGP/vaXByj+9TuFlT/IGEYzUYHqdxrvbTNMjWxW819ZIpHKnxiSIZ6aep9j+1/5XXhD3Ux3stC5TQPTQ1vTYAzJRFFdKg8vQ9/y5pD61tB/XHlgaADo81+0M1PRwkJwJA6BWKLxUBgDkG8EWPAqTMfzR5taZYrIQrbRrl0S4DuNETAEp9uGHDgEAAKBRJ0tVSM53yrzUNcw1g5kcFRpVI6nyWoSu1AgDMl3GmnqEZNHSeDcreG0kyuRwA+3GF24EAQh8bQcfEAqLqdeo8WrXZaT38XlMuWcZvg1SC5jlo8OpiKsHrqH3oD8DvlkJqKQC2K4aQMwqEOneo7voxAAiYHK8jPgIAflTgpQGhotIfXaLxDyeXFXl3OEnh00IAfK4ppEcAwGWDONvD/RrcoXp8Xwir73Ipca6mToYC+WDrt5O+XHUogeYm/rXo/UFjfzhPaXYdANinEBUAwCdKkr8qVY3ful2tB9T5J6S23veUHoUDwDold+2teVfhYwConCb5Am/HqfFLN6t4nXrvBUmAYovzFTha81qO+23WeKyW7PDTvEfxSgCv31HjFLcqE0ndjtYAbHYN0Pa0wu0QAPYd7pdeBwD85saSjJ4bAAABl0V/+ABAvVQ15yg3KnyMBn4DwD65mQD+M15IOBwAOrsf//WGtnT/iX2KQziBwv9DAcBzpUuNeX3dxncHjTzuAWBs1iQvDVD/H8kVb4ROvFYA8Fu7RrX5C8HNMtDOoe4XHdxlCQ3NrQugQjr/rSaA14ePBBw/5SGNdsRdP75n3c9LP/nowwEjP1zw8/ItB84+TDOMSwPVGj+kNroOtJ869TGmunuMpcEfAMDfZEp3ARCxxqFx0dCs29s+H9I0zMcOvZ7+ld/97OejyS4jeKKlgm3gc2pTW0LbM4dGXi7hDl2yjdqnGU2eqicBuiXS0Oyrq3pVD4K5pVpPORStj3m72ocDsBXv+S+FOT2hfTOZxv7pZ70acTT6WREA5ZOWBwKATRO6MseA1ANT6/hAv82mR1u016q7ekg+PbZ954VYSj+FtvpjGv2t5YJPUDlXydUOgGcjAAhaurcuUP8Udecd+6wqFD3DyjcfOPn79bv2HTp9+uS+fb+vnjOqW/0SARIAhTqviNaj8ytoy0TScGdfqy2nqmNZoz9VuALSKkfI1CkfJlBv9I+N7JCGvTFk7ZmnqU7qz4m/uXdWp0qeAgDFhx92GrbeSxN8hCbG17HWcIdK1gjA7xuXwiVPUY9oGhr5aQmIfetM3hfjorkvLi7rVUwA2NusTzdmXxAA+G6j3uRTKjwdbKXqiVTMHwHtwDhZdj1Nofl5NPLC0GAI/VoticyhNaP/+aCiBkC9ZakGnCoKAB4/Ue/d5kVvqPBbC/kdoep30Nrf2CHjJ5pPaOSV4UEQ1poV6aKVk7b2LqQBaq3K1pNUCdpp1LunNNAoSSW/q3XmUvV+YU3D4y4q7rIBaO7UF/1ZMLR+XfZl0Pq3ZpbXAE326cid5anp80Itf74PAIxwKfBBaas0zVCaBgD1YqmcHAEg8LYex5py0AYPP0dlV3Js1NUT/+1S/H3nrl3/nTxxKioq+oUSmbyivgb2AVFK5Ao/AGgdrRLTG+JlKtxkkcDTVM2pD8D7BNVdHQDgHx1XO0MbOOYOSWYlPzqy9tsZYwZ0eb18MQ8PGGnz9Aiv2LRdn/cnzFu2PSox3UEyf319aIsudShxe2EAqB8lO14T0qDTKq4+1viSylG+ADq6dPAnwG9OhlL2wsIAENDz6P2zO2f1bl07IsgGK/sVq9rsnTFr/7t978eKNgBoc1GJx8oAQLmzolUhENoBVItR4ONSVqifqvYfAEyi4o4TJG/Yyv5B5ZudIKzSoVKQHUZ6eHv5liqtWCbEy8umJvct2aqtpwahq5wqjKwNIPikJuMTCAN//hYAuuUrcJUFfP6l+gFdgwpvIzM/u0nlbREw0CO4ZKW6XT+btGjFzj1Hzl2/dvN5gur9a1ePHzu0a/PizycMaFKlTJiPRH1wrAoft4bfHpK80wrC6sfp7AsA0xwKeZ3MG0SdpzSdVVrCc0EuFR2P//7mbQ8oe5d8rfvwOVvP3Hmelk9LOjOTHl8++PPY/h2qBqqh/HtrTyVJmDxgBUn+EQFxF5IJ9QAMz1PglQCzwu/reVYUgM9J2blAAFNFzrtbxrwRAkX/iGajvt95MTGX7ppx/+DqWe/UDPMSAfAs2WXqgRiNMO8rb8i/IHkh2P9nF5UnmTWPujsCQP04UUpLAPhSsKdFCOShDXvP+eNmPAvErKfn133yVmUfjbBopxOip30hLFMBgNceklv/oc6Y0uZUe6FvnQaNTmrudwCAYk80f3hD6F2l3/y/HuaxoE29+tuU9sVtGqDwFY3rQwib374QDKBYJI1cbM466k9vqoF/x88XDigK7RSSdLUFEFxv8OYL6Sy4nx9b2rGCN4D3NLwRoRmWQq73BLDYkLQ6ZjTOMYCXwjWqb6ZpcisA4x7ksOB/cfFtoIWA+3wRuITaCSi8wmEIfzdjKw3dW1itZTQFFYHdfDl+CbQWcXa1QxRmfnicBmc1Na55noJjTZSMp+ooeI98QYWtL4kZKjnxNH+XYbYdVNyHIrPjJUz5urogbMhJSl9Slsx+3agm+QpZjQBUXp4pIlOP/rp0zcEnVHRUeqm0sRJ/N8i2iYqLIWy0zSkyMLaoxXIubV8pX7EtznItLZVR15jq6QrOwSLg7eMGZXeDpbJ/auAF5YgfXRYL/MdKXGnMEqpmrq0pgvcHdw2ZAkvFd4b+sS5roex9K8WXN6LIEyUy5esSAiBsWrS+bXZLvWgHI3+1GFpmWIiTjRhF3Y8nhgiAMt+l6rhZApaaDUPrZFoM4610K0if9//6yOuDvARA3V9zVbLbwTjXk8sHDx06dCgyRiG5jDFelxXib92WPjbDc5+FXN30tXAYQf73lgho+0xhLgBPL0PyNrQK84HWL7z1NslOGHxAcmZAiSB5aM9I41ApzjrcZ9O1gQbnbW8gapAhuxQI4MuqRsR0hbJtVIZgoqjI2N3nzp49e2ZhMdEO0ZoQqEecNKZyBID3LPSivJ7Qx0aRGT+WAmD/k9L8twC0zqhsQHor6B0n6C7w3EvpYtE6wd/e0Fsr1ZC3t3sCHnuswwl6htLM6Cnh6OyQLQcQHMmKBnwN3b5nNA0EEcmyI6L1mrS60L/NkDb8AEDdDOuc99WxU4fz5pY1a/+NlZC33j9NaXQZAIuYa8CLcvrwmaauoHa2MYdtBiw0pDWflQfwlUH5T84cuJKuw9VErewLpezlLf0AoNjQ8xLlTwE0yjJkG7S2gZv3798+xC54W6VOjjGfQdt27aZNmzZt6CCYZhA3Agi7Y8T9mU3CAHvVAf8q8XO14VS92QbyoNl5uiKDAPu/NGSS4AMKF9k1zc17RxP2iMLLXpqpRuW9DWCIvpyvi0Fqe/eByq0AFdseletloTzKoacHgL4uYz7Q+EWK0iuat0HTRlM/XxQdqJlrFP/3A3zP6UnvC+UK5xVy6qiEP1N4Xgs65+s45QsUjqIxH2oiEkS59Uw4KvpF01bTneLnwZpFhnEEgP4uNccQ6Cx7U8a5Kt2pOAHaN8ZO7lNMEHxZydULwGiaUTZJlFPXhH9E4xX6SJ4Jpht3OxDwOa+2AULfKu1qeGrQ0SE7prJG4UEIgGLb8klGLy0KAO8rXfQFgu+523hR5XhZb8ldP00/4zgGwBCljFoa75FXM5h1prvG/ocsvarM65LCbAABByn+PxRAuRSV4QDG0BK59TQtDDkUJELd73L0bLNril4y7kYAEHRbZb8NgO8GCp3vA8A7TgmHyl7PlTkaAxhJ+WwAttMKj8IA/4vWyK6uKZloRHcoXtcRUwzC4OWG8X0A01TGAsAkSlOrAAh+KPtJNobyi36AzxmFm/4ANissADCA1tjhrcGUJwYs69lL2veejvs1ykYUDworWepj4056A6USFLoC8I2ScRYA22HZvWDJeoWFAMo8UcioCGC9LLMOYN9vjfjiELc3QKeaKzMlOSH2eVJylnHOVgA2ylxNAVTLVPgXALbIcuuLAu7K8loCQETPTU9EmZUB7JX9DaBBrknlkgUpH/QR9p5tJeNVuBlAu3xZCwC1shWOaTbK2E9UNUN23VcDILzz2rskr/oB/ndk7wNYTpNCHwnU6wjqFgzPSwIBtyXsDsD/lsIaoMaYRwqrRF0pXwfVkI7f3poHoGGuJKEU4H/bhA809sMGNBTUyCwQOAbAItk4AFgic4we/W8mVU97CJYqPPqmdaAMQHAIgPGU/mUD3nWYMFKDXi597wrKJhYMB+1Aa5fkkB1A6bsSZxp1JhbX2I4qkK6o79sEy7Sex2TDAWygCcsF9u/0vVWgZNcCAm9LspoBQI3jDoGBnTTB95S0d1a1L6JQJV2SVRMo9MCMlJoaeP6kq1eBwtEAVkl40h9AxMRMoyZqKmbpIvl0dZ+ionGUnvQA3nSawXPFNbB/V6D9bQP6yjil3Id7k2n4Uk0PGvx029DiAA7KvgLwJU3h/kIa4EcdPQuWuKJAqURZdhLNPKCZZhTJuF29WybJegGe503iH34Cz5/V+hYsrvaA52mZyY8KA1hpAsk8ShOKARHxZnGtjwa2n5WmFCxcCGCFcblpN/ccl+XWBHDYHMXTnkBbmsZ1Xhp4LlOZVsD8DeBdfelPbpxaP2lA27oRAegqY1vA66pFtgCYagGu8dbAY5lBeWu/lA/vO/ixWzwsBNTOlsWf371i4YimlYr4Q94oT9YXKPFctrB1jx5DPvrwk3nzlm/atOfEsetPHsUrfARgpxW41K6B53I9pRM0iYFQPucWzpZAWKxshgf0l0uRTQRq5sr6Q91u9wsJ7iZztQV8r1uCcwXwWq4j9IkmIUipfqxbcBhgPyZbAQN9H8q+B5o7Zd11CFvLMqoDZVKtwfECeK5QK/xYk93FV2Yfm0j3mA1ghWyvDrt/RL3u05Jku4AulLcwYrjsWTjQwmGR/DECeK42gHmRmxuLquXQTbYBGCs776XxDKv4WvdPfvrz5I0EJ1XPeWCEQtdAby9PPaNkl72B/rQI898XwO+AASRfvCboTXc55wUMlN0LBLwXn41OzaOR1wMxXSEp+sqFs3/t27tx/a8zgkQzZL8DGGMZZvQSoFaKIZwsGOI2j0KBdrL4YoDtDI1+VBQLFVRvtLJrvCelyZYAmGsdJrcSYJcxXwoGu01KBeC1fEl+YwDbDYsthTVGrCwEbbk/qTgLwHoL8Xl9wQJjZrlZdi2gxDMJ+wKYZ1hiFWzVF9cfwoFPqToawL9W4k6bZlZB5GwMeNyUjQPQ37CMhrbduv6uDG3oYieVRwIe/5uStXTefO28NQ7BoyDNlwURe6h9A6CVYVlNPM7pyJzkA23zi9TZH/C9YkpScYhr5QiSwqzncuSLnWb1AmynZHtaj5m/3zB21nOlDbTeE1KptzsQdNsU5/luAu9NFCa6wYMmjYWvzTRrBIAjMpeLZupwrQ6HttJe6u8BFIszhbwbomnmcoM+ovseEE83ayqAozKT1eKGQOs9JJbGFI01Kb+Bpi/doJvI+bVNE7Av26wpRjjSnKY9qQlhr2uJzxIy0jNdLj3F4kxiJ01vi7XRvOYU8JaPpid165uq687s9g2rvPbW8Bnf/rLjzNOkHIMOQ+zrFxJSpFqVmi1atO33VNYdCLptVh9NH4t11FTLEMUFa6ab9xGAIyqrikHVM6hkvbY3FOynZUdsImX7NVl/wPeKWb013SVJglmmDdCEPRU9E0wzrxdgO6Xwmw36bypgh+xvI/xvykYCHv+b1UPTTHLHX7NIIeSRwpcqX2hsW0XPrdID8Lgpiy4N/WExkpxm2CZbCwNDnspGAzho1ruawmdES6BdTfIrgcd1hU9VjtkB4M0MwSN/41opORsDXrdk8yD091epkibJaIg1sutfLZo2fvzQgYO6tGlTu1LlEG8fj/A42SwAv5nVW4PSiy/cu3fxm0KC/0guFmCrQleVpFIatNt8+PDhw6Ng3LtK2bWA0gmSnEYAPN7bc/PWwfU/zBzTp23tYp5vuCQpNbBQpp79IvXx3XsXzufJlgCYa9YAAeAZEuIFYfV0kr+KJsuSSqhwskB9gSFDlJLKAQ3zJXf8AUyialZcVBSlsaUw3RgDfwcw2qwdEtXvSfKUTdBatt2mFB2h7xdDBis9CgXaUXraA/CPUlJ/VBQjLHLeE+hnVlZrXW2yNQklBb77RbE1oMRdXnpKx5l2zgsYKNsHIDzGsOuB6GKR5+FAC4dJvFtLR+MnFHYSIGJ3Opm8oxZ0cH2omtdGmrYNwATZXwAC7xp2zgPNnabkuSTp1YAyqWbx6cfhCkWnpFC8XARUbN+6LOQyXhxUWKHmbpo3E8BS2f92AFMM2wXUzDUo/dGJdZ+81SFJ4mwN+ESaRj7+a+2GbVu3rdq49zHlSRUkOofIyAf7t2zVbtmfTAsMBez/yZ4WBuAx4mhcjiHfAyWf63LEHfn1826VCnsAsF2V8CMAOyxg8HJj+qiYrcfZEgiLk7negdZerH7noTN+3vzniTsZ+QoTAe9rCrnPr/06dcBrRaG6QbYFwDR3yR1mSGtLDVKJLgzUzpZxr02jGly2WaxsAIDDsgeNS3lB9yTZaU+gvbswe5jaN19oWris9KHKXzbgXap+qgcIj5O1ArBMlloCuj2DZsgSigKl4t2FjiURCpMZ4w+gYoaVZqksALBKKe+LQnoqpUlyawGYJuNbKvZitTrO23rmSY7M1QPw/N9tyJiN3etUrFChZqe9pGN63fp133dZZqqOjoDnGSXy5pK3apYN85I1ypc8Kgygh8LHgqA63T5edT42m3q/BvC5SgVgjaVI5qSkpGRRmJuX66RlP1J7VgwolaiDZFbSk1sH137x6ZDOTasOpfQgAJRLky0u0X7i6gO382nsMRvQ3ClzNgGmWs1t+wBfKOy3A/1oal6a7AdN0D1ZdiLNzKwJFH4o40Cg/8vB0QKYr/ARgBXmqE7Q2E/IzB4OYI3CRKBh/kshoQiwWZZdCwi8LXMdeGCGq70GP5mQrfaXDXjXIfsVKJ34UrjqDdsJ2UE70NolexgU1nNHvGEJRQRdDcrc9UmLuu+sy1WILwn435ZFesHr4kthOxAeIxsDYBHlKwGg9Ht/ZhhzxlNQNcOQy00h7PxMxvcAfC9LLAMssEaacbkOa0wCXndKnpcEAu/IHO00AGp8dibbgFUQBtw14ml5SNukyv4CUD9X4mgJvGuJhLrfGJXSea4lcusCQyndDKCDUxYVIAG86827qKufCOuNmA3FybLMOoB9v4TfAxEJVkjvjB+Mye6G9ZZ4HAJskDhbA9hA+ddQ927/7V2l7LqS0QY4mggCNIHXJPwKQD/ZNR9ghxWY3N5ztxHO97GQllwChD6VnPUFKibJHM2BwCF1ZQAKddicIHsULGmQq3Bh/m/Hn5JplQF4/Ri9rjCAqbInYYDfRUnO68BgSzChRvApA77AWFqzPdDRJRkOYArl572Alsw+NDJIBmCfbDWkXpcUZgIYT6ZqqrvIuQCaOSQcDmCMhAuAkIeWYGTFMtG6FmNMnjUi/YFVFN8IBgJuKCwAMIdkRhnAJikRKxsqw2qFDwEsJNOrAuhB8rIHUDFddtEXCL4niSoMzLIGn7Z884WOvV6LXLTmeCD8sWQUgGFUfAfAYZJbbMDY3zoV0oykNL2qQneF2SJHQwDtXOTzokBYjMzVC8BoCYcCpWOtweTmPXKVzoUvokWjiwJjKL4TBHifUcisAuAn0tkRsJ8i79cBbH/JjkAx/JlsD4DOZE51ANUc5D0/IPSJjKf9gJBrkvPewASLMLb6wFyF2+Um06ozgIArkhEABrgUUsoCKLr82Hs2wPsyGVsCqJwum6ti2ye77Qd4r8rY4yvZASDihQL7A+jrEjm6AsGRFuGtYp/J4qoNc1klqjDQg+L//QDfC1R0NYPq4Ji4fgBGU5r7mgqGy7LrArDVCACA2k5yTaUwj/q5Kpf9AI/9Ip71A7o6LMJzwXNESW+0y6ZV+wF+F0W5nQAMofICJRQrBcDrnOxWgFKZJAlXQ/FTko7Up///T+WPATTMEnEigPVW4X6/lZrsdi1TaNU9HsBYijcCCL2jlvi6qMg4SN/Ik30O9Z2yrLdkXsdpaEwZAN9KUmoAYRetwjW+u0lHv7rJtGp0JaBcvCi2LID51Pl4gB+AQr8nlJX8SamrqY6hMj5tJwpbQ4N/AlDoqoh/eQGNU63Cr8P/54Syj2nVnF4AfqN4BIC6GXrIqz+MWHibPFpFMMspO++rI/SxjJk/tA4KeXPGTRqd2wpAmxwRJwIY5rAKvyw5tMRFWnY6gIEO0Q474PknjU9a3LdTv+1UnAC9axRIPommmZcCAXwlyeoM4HPLOCthGS27yROolUDh0woARtK6L8rrauFQMnsuAL9jIsY1BuwrrbK3ZPP6MVY5HgoUu0phbmcA5WMttM+my/ushbJbAajyVMTbNQCfNdY4FPZ7ducmL6xxtjjguZ3ihQC8/6Z1Xd2g/xML8VpxAJ0yRTwbCvhutsLJsB/IlDe75VrhZgUACyje5wtgPC18K8iAok8sxO2eACZLuNMfCNxt3uWiU0gyqXb/PPOe1AAwziW6UhJAqwwrTYaRS6zE6QDsyyT81QcI2GxWbKVBLg0flvvEtOjGAD50UBhdG0CZ+7RwckVDqqdbKeddAL5bJVztA/huMufFG+2yKD4XNMekp00A9MugML0NgMCDtPJKGGrbZCXGvwYgZL+Ea30An7VmZPdonUL5ocIrTHnaBMDgTAqz+wCwr6KVM+oagyb5VuKtcgDCDku4KxjwWWJcbu+GKVTdGbzVhJgmAFq/oDB3AADMoqV/h8G23Zbi6eIAih2QcGcAYJtvlOuDMg+pvqHwIcNuNwTQJp7CrMEAMNphqZzXjUKLfEvx70IAQg9IuDMQwOQ8NWeiS5M/tvgN6p0efFiQkarnZjUA7yRSmNUfAPrl0NI7YPw2a/GfQACh2yXcXwzAwHSlZaVa7s4nx2EndTu6hWwnH8+sVClS7XQFAL3TKYzvDgA9s2jprAYmNMqxFv8KB+D7k4QnSwB4O05lOICW80dguFMfo8vbJ0wuA2CB0p8lAAzJoPBuEwAYmElrb4GZGyzG/4oDsE3IEvFEBIAG1xRGQdgmkUYeD4Zws8raIABT8yg8UQkAPsiitdNqm1L9hcV4qgwAdHwkYmRdAGWPyCKra95MprE7AzRdU2WuRZ6AbYKDwpXBADAhnxZfDHPnWY03GwFA5UMiPukAIGSNhA9GVivVMZZGb6lYtNHiLEozRwKwzacwZTQAeC1y0eIxpU0Kv281PusGAIFfZQmY9akNsH2WLiIzEh00Pik6j/LYjgCCV1F4rhkAhG6j5SfB7EGWY/YULwBoc0FALvUF0ClaYtlT1QGUPUht5twgAHjtPC1/JcA0n0OWI3eUBoCQhekC7isFoMZRay0LBtAiitrjb0I7NJ6Wz+sE8xukW4+3O0Hb9A8BL9YEEPCdyzppowFgcBpJPhnrBwBFVjlp/VWw4pduwJxFhQHA3vOChnF9AaDPc6tcaQzA8/M8kqlLy0Db5ird8HEpSwSecwPySido/UZdI8m8Wd4Aah2xxsbiAIpvI5mxqja0xZY66IaufrBm0wx3oGN1OWgDh0eS5P7yAPzmZ5oXMxQAWt0kU1bXh9Y+8A7dcrPNIvjCLcjoT4KgDejyRwb5pC8AtLxm1v5qADwn5/PazAoQvrmP7vmwDKzqd8Q9yCvD/SGsNSuSXBEGoMgKpxkJ43wAVNmfsb1nEIS1f8mle+Z3hXWrJ7gJebZfsAbwa7H0zokmdgDdbhq3uzoAW8NVYytDXH95Kt31W1h5qMtdyKufltAA8G06shQAFPkh35iHw+zQhNghtLfdlEG3PRdsKdty9yGjf2xk16h2uW5A3i8RUC8+/LCT7htfB9YOPuFGZO6Jz2qoofCMRD2H2kE5rMOKaLqzqy+sXuOZO5HMODCplo8CUHOb0s2hXlAs2m3lfRp8YWSiRb6F9btmuxfJzKuretcIlsDe64Ykfn4YpCVaTTkUTcO3F8d7Lkvs83YDjLVOqlHa7HvbvhjWNMwHAMJnPiOZ/GNFAPCu0G3sz0cSXTTRNR7AD1a4XAJuudQqd2vPTTdO6HgW+U0xACi/9O63VQHA76MrL2h+Rmsg4D/zYqvDPf13WcPZE3j9f3O0Dz7wBYBgaN85QWs+Kg+UfWDWi45w17BjlthoAxA4PcUs8kRniFvspdnJp07EaXjQB2iXa05uX7hvmUgLxJQBwu1Aneum0bmlgYetdJcdOTQ5bWo5T4/iX+SQ5NcAppriHA93rnjdvPeA8HO/RqByrHlk1sWjCTQ9oSOE4zSOQYDHRjOmwL1rPTBrtwcwlnww7BALyjFAhWFlAd/LJJlYHwi9ZNw8uHuDe+bEVwRQ8qd8im9v3xXnbvFF4XOWUSWB6RpeCQdqPDFqvt3tUCfKlI8h7PxA45hXCCg1Nc29ztrhdYMcAQwTcIMHil80aKEdBWC16yYc9AamfFsYfpc0iyFsdtcdnu5ZuTdZ87gQIk6Sc4GvRJzUNIrGfmFDgVgl0rCEukDDHF7q8A1JxpcFao1/HeiQy5REazm/KwGg2g6Srv4fPyE5BV7nJHmZNNQ1DQVlmf+M+g1A9WOkI19z2gZsYnrP2mddHB/RedmVLOvMg9DrF5Jp1HZAlbycxf9oDM4ciYIzdI9B2WtKAt7jn1N4zRvom8PUJDK/NgDfWlN3RLvMcGVJbgXAPvTz8kDgZYozqmDM8TdQN9mwxB4oSP2/N4a83QvAGJHjYwD90kgy5+vG/tDWTTXu2OCGVVt8na5ZDbxL3i0P9JZc80NlXyDkolH3mqGAnZBjDF1bygReFjF3DIAe6dTmfQzY7WjtMuw7X2hbJ5McB3xOcgvgf120HAA8+153GXSyEgrcd2KMIe/+Q+HBLLpm2oFVAnYBRh2btYlGn/QC6jQAME80nmTu68AS0acAmu6n0RsLowCufcogceInXktINgB6CZ6GAftp4iigeWbeIKByOrkYaEuSM4H+AmcrlP4piwZnTfJAgRyywox/gIClSSdLAJMF24CwGH15MSkiZxPgPXIzUPgp+Y8NQbdJLgdaCu6Ej35Co+90RIE9LN4450IbEOEH+J4TjAK6Uvf5NwPLzs7TuBbO33GHXA+UTCHTqgAfk1wBdBDEnKbhu0ujAK931DByZSgA2L6jNq0ysEhXXAUA+E4jHQaMcJFcAvhsIUcA4wTGp0+2o0AP/DbbMN6Y3bZSh60UXvOFz2lde6FtkK9wPQjF75JkRgvAp19PL3ieNOd8cxT4b1w0jGQepT8C1bN07RbUyZM5OsHzVwpvVoBwCs3MmB+Ml2DowgzjFDsBQ6n7cUnNXMpXwzaLuY/ySPJuHz/Yyi51mnGqJV6SjQ6Zllwe+E0fD9f0D3s/XXanGLyGdK4edlJD3vjzRDxNTJoQgJemz4cPTcq/PLvHIwP4IuoRFQdC/L3IXOfvVfFSLfFNqimW/B0AvMObfnjMAqc746Vbf2O2Wz1rXrfrnF0XYx00P+p9f7yMm+1xulF6TC6t+WhsCF7W7XY53MaqD6YVw8v8zS1ZBVjUhBJ42ddfElswOQ4OCsarYMlPThU8cWtb2fGq6Nlp1bOCJP/I5FJ4tSzV75/4gsF17asmdryClh67+5m75V/4qa0fXllL9V95N9dtkg5PbuyFV9zAhqN3Xs+wmivmxKL2pfCK7F9lxLcHH2RZwxl/YdP0VmE2vGIXqt7u06WHIx8m5BmUFnPr3LbZfZpE2PHq7hdesXn3sd+u2LTrjxPak4d27lrz8+ShHeqUDPFAQQ9WUDgglAAAALANAJ0BKtwA2wA+KRSJQ6GhIRAUABgChLS3cLtYjaAFpbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOQ99snIe+2TkPfbJyHvtk5D32ych77ZOFAAA/v/ucb//62/HP5rfz/VpNIo87V/RgAAAAAAAAAA=" alt="" aria-hidden="true">
   <nav id="nav" aria-label="Secciones">
-    <a href="#inicio" data-sec="inicio"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></span><span class="nl">Inicio</span></a>
-    <a href="#global" data-sec="liga"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3l11 4-11 4"/><path d="M3 21h14"/></svg></span><span class="nl">Liga 2026</span></a>
-    <a href="#equipos" data-sec="equipos"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></span><span class="nl">Equipos</span></a>
-    <a href="#jugadores" data-sec="jugadores"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="nl">Jugadores</span></a>
-    <a href="#temporadas" data-sec="historia"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg></span><span class="nl">Historia</span></a>
-    <a href="#galeria" data-sec="galeria"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg></span><span class="nl">Galería</span></a>
-    <a href="#members" data-sec="club"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="10" cy="10" r=".8"/><circle cx="14" cy="10" r=".8"/><circle cx="12" cy="14" r=".8"/></svg></span><span class="nl">Club</span></a>
+    <a href="#inicio" data-sec="inicio"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></span><span class="nl"><span class="nl-l">Inicio</span><span class="nl-s">Inicio</span></span></a>
+    <a href="#global" data-sec="liga"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3l11 4-11 4"/><path d="M3 21h14"/></svg></span><span class="nl"><span class="nl-l">Ligas y Torneos</span><span class="nl-s">Ligas</span></span></a>
+    <a href="#jugadores" data-sec="jugadores"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span class="nl"><span class="nl-l">Jugadores y Equipos</span><span class="nl-s">Jugadores</span></span></a>
+    <a href="#temporadas" data-sec="historia"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg></span><span class="nl"><span class="nl-l">Historia</span><span class="nl-s">Historia</span></span></a>
+    <a href="#members" data-sec="club"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="10" cy="10" r=".8"/><circle cx="14" cy="10" r=".8"/><circle cx="12" cy="14" r=".8"/></svg></span><span class="nl"><span class="nl-l">Members Club</span><span class="nl-s">Club</span></span></a>
   </nav>
 </header>
 <main>
@@ -1118,10 +1168,51 @@ function ficha(p){
     </div>
   </div>
   <div class="grid2">
+    <div class="card"><h3>Recorrido en la fase regular 2026</h3>${raceChart(p)}</div>
+    <div class="card"><h3>Trayectoria por temporadas</h3>${careerChart(p.name)}</div>
+  </div>
+  <div class="grid2">
     <div class="card"><h3>Evolución del hándicap</h3>${hcpChart(p.name)}</div>
     <div class="card"><h3>Historial en la liga</h3><p class="note" style="margin:2px 0 8px">Antes de 2026 la liga no tenía competición por equipos (en 2025 se jugó aparte la SindiCup). Pulsa una temporada para verla.</p>${histTable(p.name)}</div>
   </div>
   ${scCard(p.name)}`;
+}
+
+
+/* ---------- Gráficos de la ficha ---------- */
+function raceChart(p){
+  const lead=GROUPS[p.g][0]; const ser=q=>{let a=0;return [0,...q.ms.slice().sort((x,y)=>x.j-y.j).map(m=>a+=m.pts)]};
+  const me=ser(p), ld=lead===p?null:ser(lead), avg=(()=>{const G=GROUPS[p.g];const n=Math.max(...G.map(q=>q.ms.length));return [...Array(n+1)].map((_,i)=>G.reduce((s,q)=>s+(ser(q)[i]??ser(q).at(-1)),0)/G.length)})();
+  const N=Math.max(me.length,ld?ld.length:0,avg.length)-1; const mx=Math.max(...me,...(ld||[]),...avg,2);
+  const W=640,H=230,L=34,R=120,T=14,B=34, x=i=>L+(W-L-R)*i/N, y=v=>T+(H-T-B)*(1-v/mx);
+  const c=TEAMS[p.team].c; let g="";
+  for(let v=0;v<=mx;v+=2) g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  for(let i=1;i<=N;i++) g+=`<text x="${x(i)}" y="${H-12}" text-anchor="middle">J${i}</text>`;
+  const pl=(a,st,w,da)=>`<polyline fill="none" stroke="${st}" stroke-width="${w}" ${da?`stroke-dasharray="${da}"`:""} stroke-linejoin="round" points="${a.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`;
+  g+=pl(avg,"var(--muted)",1.6,"4 4");
+  if(ld) g+=pl(ld,"var(--hi)",2,"");
+  g+=pl(me,c,3,"");
+  const ms=p.ms.slice().sort((a,b)=>a.j-b.j);
+  me.forEach((v,i)=>{if(!i)return;const m=ms[i-1];const col=m.res==="G"?"#2f8f55":m.res==="E"?"#8a8f98":"#c0392b";g+=`<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="${col}" stroke="#fff" stroke-width="1.5"><title>J${m.j} vs ${title(m.rival)}: ${m.pts}-${m.rpts}</title></circle>`});
+  const lab=(a,t,col,dy=0)=>`<text x="${W-R+8}" y="${y(a.at(-1))+4+dy}" style="font-weight:700;fill:${col}">${t} · ${Math.round(a.at(-1)*10)/10}</text>`;
+  g+=lab(me,splitName(p.name)[1]||title(p.name),c);
+  if(ld) g+=lab(ld,"Líder",'var(--hi)',Math.abs(y(ld.at(-1))-y(me.at(-1)))<14?(ld.at(-1)>me.at(-1)?-14:14):0);
+  g+=lab(avg,"Media grupo","var(--muted)",Math.abs(y(avg.at(-1))-y(me.at(-1)))<14?14:0);
+  return `<p class="small muted" style="margin:2px 0 6px">Puntos acumulados jornada a jornada frente al líder y la media del grupo ${p.g}. Verde victoria, gris empate, rojo derrota.</p><svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Puntos acumulados por jornada">${g}</svg>`;
+}
+function careerChart(n){
+  const {rows}=allTime(n);
+  const r=rows.filter(o=>o.pj>0&&!o.stb).map(o=>({y:o.y,v:o.pts/(2*o.pj),po:o.po,g:o.gpos}));
+  if(r.length<2){const o=rows.at(-1);return `<p class="muted">2026 es su primera temporada con partidos directos registrados.</p>${o?`<div class="stat-list" style="margin-top:8px"><div class="stat"><span>Puesto en su grupo</span><b>${o.gpos}º</b><span>temporada ${o.y}</span></div></div>`:""}`;}
+  const W=640,H=230,L=58,R=16,T=18,B=40,bw=Math.min(70,(W-L-R)/r.length*.55);
+  const x=i=>L+(W-L-R)*(i+.5)/r.length, y=v=>T+(H-T-B)*(1-v);
+  const c=P[n]?TEAMS[P[n].team].c:"var(--accent)"; let g="";
+  [0,.25,.5,.75,1].forEach(v=>g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${Math.round(v*100)}%</text>`);
+  r.forEach((o,i)=>{const top=/Campeón/.test(o.po),gd=/Final|Subcampe|Semi/.test(o.po);
+    g+=`<rect x="${x(i)-bw/2}" y="${y(o.v)}" width="${bw}" height="${y(0)-y(o.v)}" rx="4" fill="${top?"#c9a227":c}" opacity="${o.y==="2026"?1:.75}"><title>${o.y}: ${Math.round(o.v*100)}% de los puntos · ${o.po}</title></rect>`;
+    g+=`<text x="${x(i)}" y="${y(o.v)-6}" text-anchor="middle" style="font-weight:700;fill:var(--ink)">${Math.round(o.v*100)}%</text>`;
+    g+=`<text x="${x(i)}" y="${H-22}" text-anchor="middle" style="font-weight:600">${o.y}</text><text x="${x(i)}" y="${H-8}" text-anchor="middle" style="font-size:10px">${o.g}º grupo${top?" · ★":""}</text>`;});
+  return `<p class="small muted" style="margin:2px 0 6px">Porcentaje de puntos ganados en cada temporada con partidos directos y puesto en su grupo. En dorado, temporadas como campeón.</p><svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Porcentaje de puntos por temporada">${g}</svg>`;
 }
 
 /* ---------- Club y federación (consulta pública RFEG) ---------- */
@@ -1839,7 +1930,7 @@ function vEquipo(){
 }
 
 /* ---------- Secciones y portada ---------- */
-const SECS={inicio:[["inicio","Portada"],["cronica","Crónica"]],liga:[["global","Clasificación"],["grupos","Grupos"],["enfrentamientos","Enfrentamientos"],["playoffs","Play offs"]],equipos:[["equipos","Equipos"]],jugadores:[["jugadores","Cromos"],["cara-a-cara","Cara a cara"],["estadisticas","Estadísticas"]],historia:[["temporadas","Temporadas"],["ranking","Ranking SGC"],["records","Récords"]],galeria:[["galeria","Galería"]],club:[["members","Members Club"],["directiva","Directiva"],["socios","Socios"],["tienda","Tienda"],["sindicup","SindiCup"],["campo","Campo"],["reglamento","Reglamento"]]};
+const SECS={inicio:[["inicio","Portada"],["cronica","Crónica"]],liga:[["global","Clasificación"],["grupos","Grupos"],["enfrentamientos","Enfrentamientos"],["playoffs","Play offs"],["sindicup","SindiCup"]],jugadores:[["equipos","Equipos"],["jugadores","Cromos"],["cara-a-cara","Cara a cara"],["estadisticas","Estadísticas"]],historia:[["temporadas","Temporadas"],["ranking","Ranking SGC"],["records","Récords"],["galeria","Galería"]],club:[["members","Members Club"],["directiva","Directiva"],["socios","Socios"],["tienda","Tienda"],["campo","Campo"],["reglamento","Reglamento"]]};
 const SEC_OF={};Object.entries(SECS).forEach(([s,a])=>a.forEach(([v])=>SEC_OF[v]=s));
 function drawSubnav(v){const s=SEC_OF[v]||"inicio";
   document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.sec===s));
@@ -1855,6 +1946,7 @@ function vInicio(){
   const lt=TSORT[0];
   el.innerHTML=`
   <div class="chero"><div class="chs"><img src="img/hero.jpg" alt="Costa y playa de Mataleñas junto al campo, Santander"><img src="img/bunker.jpg" alt="Green y búnker de Mataleñas" loading="lazy"><img src="img/green-bahia.jpg" alt="Green de Mataleñas con la bahía de Santander" loading="lazy"><img src="img/green-mar.jpg" alt="Green de Mataleñas frente a la bahía" loading="lazy"><img src="img/next-tee.jpg" alt="Cartel Next Tee en Mataleñas con Santander al fondo" loading="lazy"><img src="img/tee.jpg" alt="Salida de Mataleñas" loading="lazy"><img src="img/bahia.jpg" alt="Calle de Mataleñas con la ciudad de Santander al fondo" loading="lazy"><img src="img/bunker-bahia.jpg" alt="Búnker de Mataleñas con la bahía y las playas al fondo" loading="lazy"><div class="chg"><img class="chg-bg" src="img/grupo-sgc.jpg" alt="" aria-hidden="true" loading="lazy"><img class="chg-fg" src="img/grupo-sgc.jpg" alt="Foto de grupo del Sindicato Golf Club en Mataleñas" loading="lazy"></div><div class="chg"><img class="chg-bg" src="img/liga-inaugural-2021.jpg" alt="" aria-hidden="true" loading="lazy"><img class="chg-fg" src="img/liga-inaugural-2021.jpg" alt="Foto de grupo de la Liga Inaugural 2021 del Sindicato Golf Club en Mataleñas" loading="lazy"></div></div><div class="ch-t"><div class="ch-box"><h2>Sindicato<br>Golf Club</h2><div class="est">EST. 2021</div></div></div></div>
+  ${liga27()}
   ${ch?`<div class="card champ champ-bg" style="--tc:${TEAMS[ch.team].c}" role="img" aria-label="Maglia rosa del campeón 2026 con el nombre bordado">
      <div class="crp" style="gap:18px;flex-wrap:wrap">
        <div style="flex:1;min-width:200px"><span class="k" style="font-family:var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--pink)">Campeón 2026 · Maglia rosa</span>
@@ -1868,14 +1960,52 @@ function vInicio(){
        <div class="tc-r">${PL.filter(p=>p.team===lt.name).map(p=>photo(p,40)).join("")}</div></div></div>`:""}
   <div class="grid2" style="align-items:start">
     ${standWidget()}
-    <div class="card" style="display:flex;flex-direction:column;gap:10px">
-      <div class="crp"><img src="${SINDI_IMG}" alt="Sindi" style="width:70px"><div><h3>La crónica de Sindi</h3><span class="muted small">Jornada ${J}</span></div></div>
-      <p style="margin:0;line-height:1.55">${cronIntro(J,c,pl)}</p>
-      <a class="small lnk" href="#cronica" style="align-self:flex-end">Leer la crónica completa →</a>
-    </div>
+    ${lastResults()}
+  </div>
+  ${newsBlock()}
+  <div class="card" style="display:flex;flex-direction:column;gap:10px">
+    <div class="crp"><img src="${SINDI_IMG}" alt="Sindi" style="width:70px"><div><h3>La crónica de Sindi</h3><span class="muted small">Jornada ${J}</span></div></div>
+    <p style="margin:0;line-height:1.55">${cronIntro(J,c,pl)}</p>
+    <a class="small lnk" href="#cronica" style="align-self:flex-end">Leer la crónica completa →</a>
   </div>
   <div class="quick">${[["global","⛳","Clasificación"],["equipos","🛡️","Equipos"],["jugadores","👤","Jugadores"],["playoffs","🏆","Play offs"],["ranking","📈","Ranking SGC"],["records","🏅","Récords"],["sindicup","__SCLOGO__","SindiCup"],["campo","🏌️","Campo"],["tienda","🛍️","Tienda"],["members","🪪","Members Club"],["galeria","📷","Galería"]].map(([h,i,l])=>`<a href="#${h}"><span>${i==="__SCLOGO__"?`<img src="${SCLOGO25}" alt="" style="width:38px;height:38px;display:block">`:i}</span>${l}</a>`).join("")}</div>
   <div class="cband"><img src="img/next-tee.jpg" alt="Cartel Next Tee en el campo de Mataleñas con Santander al fondo" loading="lazy"><div class="cb-t"><span class="eyebrow" style="color:#e9d6a0">Nuestro campo</span><h2>Mataleñas</h2></div></div>`;
+}
+
+
+/* ---------- Portada 2027: liga, últimos resultados y noticias ---------- */
+const L27={ins:new Date(2027,0,15,23,59),start:new Date(2027,2,8)};
+function liga27(){
+  const now=new Date(), d=Math.ceil((L27.start-now)/864e5);
+  const fb=(document.querySelector(".fz-fb img")||{}).src||"";
+  const estado=now<=L27.ins?"Inscripciones abiertas hasta el 15 de enero":now<L27.start?"Inscripciones cerradas · sorteo de equipos y grupos en marcha":"La liga está en juego";
+  return `<div class="l27"><div class="l27-in">
+    <div class="l27-t"><span class="l27-k">Nueva temporada</span><h2>Liga Forberry Sindicato <span>2027</span></h2>
+      <p>${estado}. Comienzo el 8 de marzo en Mataleñas.</p>
+      <div class="l27-b"><a class="l27-btn" href="#equipos">Ver los equipos</a><a class="l27-btn ghost" href="#reglamento">Reglamento</a></div></div>
+    <div class="l27-c">${d>0?`<b>${d}</b><span>día${d===1?"":"s"} para el<br>comienzo</span>`:`<b>⛳</b><span>En juego</span>`}${fb?`<img src="${fb}" alt="Forberry">`:""}</div>
+  </div></div>`;
+}
+function lastResults(){
+  const rows=[...BR.t].filter(m=>!m.pend&&m.a&&m.b&&m.w).reverse().slice(0,6);
+  const line=m=>{const W=m.w,Lz=m.w===m.a?m.b:m.a;
+    return `<div class="lr-row"><span class="lr-r">${esc(m.r)}</span><span class="lr-p win" data-p="${W.pos}">${photo(W,30)}<b>${nmH(W.name)}</b></span><span class="lr-v">gana a</span><span class="lr-p" data-p="${Lz.pos}">${photo(Lz,30)}${nmH(Lz.name)}</span></div>`};
+  return `<div class="card lres"><div class="row" style="justify-content:space-between;align-items:center"><h3>Últimos resultados</h3><span class="muted small">Play off 2026</span></div>
+    <div style="margin-top:8px">${rows.map(line).join("")}</div>
+    <div class="lr-next"><span>Próximos enfrentamientos</span><b>Tras el sorteo de grupos de 2027</b></div>
+    <div style="text-align:right;margin-top:8px"><a class="small lnk" href="#playoffs">Ver el cuadro completo →</a></div></div>`;
+}
+const NEWS=[
+  {f:"18 dic 2026",t:"Lividores pasa a ser Magnates GC",x:"Nuevo nombre y nuevo escudo para el equipo de Manolo Borrego. Ya están aquí: el juego ha cambiado.",h:"equipos",img:()=>LOGOS["MAGNATES GC"],logo:1,bg:"#121212"},
+  {f:"16 dic 2026",t:"Estrenamos web",x:"Cromos de todos los jugadores, galería con más de 180 fotos y toda la historia de la liga desde 2021.",h:"galeria",img:()=>"img/green-mar.jpg"},
+  {f:"Temporada 2027",t:"Inscripciones abiertas",x:"Hasta el 15 de enero. La liga arranca el 8 de marzo en Mataleñas.",h:"members",img:()=>"img/hero.jpg"},
+  {f:"Final 2026",t:"José M. González, maglia rosa",x:"Campeón de la Liga Forberry Sindicato 2026 tras ganar la final a Alberto Negrete.",h:"playoffs",img:()=>"img/maglia-rosa-2026.jpg"},
+  {f:"Equipos 2026",t:"Los Topos, campeones por equipos",x:"74 puntos y la mejor racha de duelos de la temporada.",h:"equipos",img:()=>LOGOS["LOS TOPOS"],logo:1,bg:"#1f6b45"}
+];
+document.addEventListener("click",e=>{const t=e.target.closest(".lr-p[data-p]");if(t)location.hash="jugador-"+t.dataset.p});
+function newsBlock(){
+  return `<div class="news"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="nw-h">Actualidad</h2><span class="muted small">Noticias del club</span></div>
+    <div class="nw-g">${NEWS.map((n,i)=>`<a class="nw-c${i===0?" big":""}" href="#${n.h}"><div class="nw-i${n.logo?" lg":""}" style="${n.bg?`background:${n.bg}`:""}"><img src="${n.img()||""}" alt="" loading="lazy"></div><div class="nw-t"><span>${n.f}</span><b>${esc(n.t)}</b><p>${esc(n.x)}</p></div></a>`).join("")}</div></div>`;
 }
 
 /* ---------- Directiva del club ---------- */
