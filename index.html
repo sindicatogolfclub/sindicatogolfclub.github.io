@@ -731,6 +731,31 @@ svg.chart{width:100%;height:auto;font-size:11px;fill:var(--muted)}
 @media (max-width:700px){.livcard .sgctop{width:38px;height:38px;top:8px;right:8px}.livcard .crest{width:28px!important;height:28px!important}}
 .livcard .lct .ph{z-index:3!important}
 .livcard .cap{z-index:6!important}
+
+/* ---------- Edición campeón: negro y oro, foil animado, banda de campeón ---------- */
+.champc{--sgo:#d4a937;--sgo2:#ffe9a6}
+.champc .livcard{background:linear-gradient(135deg,#fff3c4 0%,#b8892a 14%,#6e4f12 28%,#f7df8f 44%,#9a7420 58%,#fff1b8 72%,#8a6516 86%,#f4d77e 100%)!important;background-size:220% 220%!important;animation:champfoil 6s ease-in-out infinite alternate;box-shadow:0 12px 28px rgba(120,84,10,.35),0 0 0 1px rgba(255,236,170,.6)!important}
+@keyframes champfoil{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+.champc .livcard .lct{background:repeating-conic-gradient(from 0deg at 50% 78%,rgba(212,169,55,.16) 0deg 6deg,transparent 6deg 14deg),radial-gradient(110% 95% at 50% 70%,#3a2c0c 0%,#141008 55%,#050403 100%)!important;box-shadow:inset 0 0 0 1.5px rgba(255,233,166,.55)!important}
+.champc .livcard .lct:after{background:linear-gradient(90deg,#f06aa8,#ff9cc8,#f06aa8)!important;height:5px!important}
+.champc .livcard .lwm.sgcwm{filter:brightness(0) invert(1) sepia(1) saturate(4) hue-rotate(5deg)!important;opacity:.16!important}
+.champc .livcard .foil{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,240,190,.0) 40%,rgba(255,240,190,.45) 50%,rgba(255,240,190,0) 60%,transparent 65%);background-size:250% 100%;animation:champsheen 3.8s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes champsheen{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+.champc .livcard .chband{position:absolute;left:0;right:0;top:66px;height:26px;z-index:2;display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#ffe9a6,#d4a937 55%,#a87c1c);box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6);font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:#2a1d04}
+.champc .livcard .ched{position:absolute;left:0;right:0;top:64px;text-align:center;z-index:2;font-family:"Cinzel",serif;font-weight:600;font-size:.56rem;letter-spacing:.24em;text-transform:uppercase;color:#ffe9a6;opacity:.9}
+.champc .livcard .rk{background:#0b0904!important;color:#ffe9a6!important;border-color:#d4a937!important}
+.champc .livcard .lct .ph{border-color:#d4a937!important;box-shadow:0 0 0 3px #ffe9a6,0 0 24px rgba(255,214,110,.55),0 6px 16px rgba(0,0,0,.5)!important}
+.champc .livcard .bot{background:linear-gradient(180deg,#fffaf0,#f3e5bf)!important}
+.champc .livcard .ln{border-bottom:2px solid #d4a937!important}
+.champc .lhs .hcpb{background:linear-gradient(160deg,#2a210c,#0b0904)!important;color:#ffe9a6!important;box-shadow:inset 0 -4px 0 #f06aa8!important}
+.champc .lhs .bestb{background:rgba(212,169,55,.16)!important}
+.champc .lback .bkh{background:radial-gradient(120% 120% at 50% 0%,#3a2c0c,#141008 60%,#050403)!important;box-shadow:inset 0 -5px 0 #f06aa8!important;color:#ffe9a6}
+.champc .lback .bkstats div{background:rgba(212,169,55,.12)!important;border-color:rgba(168,124,28,.35)!important}
+.champc .lback .bkstats b{color:#8a6516!important}
+.champc .lback .bkgo{background:#141008!important;color:#ffe9a6!important}
+.champc .lback .bkb{background:linear-gradient(180deg,#fffaf0,#f3e5bf)!important}
+@media (max-width:700px){.champc .livcard .chband{position:absolute;left:0;right:0;top:66px;height:26px;z-index:2;display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#ffe9a6,#d4a937 55%,#a87c1c);box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6);font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:#2a1d04}.champc .livcard .ched{top:52px;font-size:.5rem}}
+@media (prefers-reduced-motion:reduce){.champc .livcard,.champc .livcard .foil{animation:none}}
 </style>
 </head>
 <body>
@@ -1270,19 +1295,20 @@ async function drawCromo(p){
   try{await Promise.all(["700 120px Oswald","600 40px Oswald","600 30px 'Source Sans 3'","700 30px 'Source Sans 3'","600 30px Cinzel"].map(f=>document.fonts.load(f)))}catch(e){}
   const strip=x=>String(x).replace(/<[^>]*>/g,"").replace(/\s+/g," ").trim();
   const tc=TEAMS[p.team].c,[fn,ln]=splitName(p.name).map(strip),b=bestOf(p.name),cap=CAPITANES[p.team]===p.name;
-  const SG="#123d2b",SG2="#0b2a1d",GO="#c9a03e",GO2="#f1d68a";
+  const chy=PALMARES[p.name];const SG=chy?"#1a140a":"#123d2b",SG2=chy?"#050403":"#0b2a1d",GO=chy?"#d4a937":"#c9a03e",GO2=chy?"#ffe9a6":"#f1d68a";
   const [ph,lg,sg]=await Promise.all([loadImg(FOTOS[p.name]),loadImg(LOGOS[p.team]),loadImg(SGC_GREEN)]);
   let hw=0,hd=0,hl=0;try{allTime(p.name).rows.forEach(r=>{hw+=r.w||0;hd+=r.d||0;hl+=r.l||0})}catch(e){}
   const tot=hw+hd+hl, pc=tot?Math.round(100*(2*hw+hd)/(2*tot)):0;
   c.fillStyle="#efece3";c.fillRect(0,0,W,H);
   // marco oro-verde
-  let g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,GO2);g.addColorStop(.1,GO);g.addColorStop(.25,SG);g.addColorStop(.65,SG2);g.addColorStop(.9,GO);g.addColorStop(1,GO2);
+  let g=c.createLinearGradient(0,0,W,H);if(chy){[[0,"#fff3c4"],[.14,"#b8892a"],[.28,"#6e4f12"],[.44,"#f7df8f"],[.58,"#9a7420"],[.72,"#fff1b8"],[.86,"#8a6516"],[1,"#f4d77e"]].forEach(([o,cc])=>g.addColorStop(o,cc))}else{g.addColorStop(0,GO2);g.addColorStop(.1,GO);g.addColorStop(.25,SG);g.addColorStop(.65,SG2);g.addColorStop(.9,GO);g.addColorStop(1,GO2);}
   rr(c,30,30,W-60,H-60,50);c.fillStyle=g;c.fill();
   rr(c,52,52,W-104,H-104,36);c.save();c.clip();
-  g=c.createRadialGradient(W/2,40,40,W/2,300,820);g.addColorStop(0,"#2a7a57");g.addColorStop(.45,SG);g.addColorStop(1,SG2);c.fillStyle=g;c.fillRect(52,52,W-104,700);
+  g=c.createRadialGradient(W/2,chy?520:40,40,W/2,chy?520:300,820);g.addColorStop(0,chy?"#3a2c0c":"#2a7a57");g.addColorStop(.45,SG);g.addColorStop(1,SG2);c.fillStyle=g;c.fillRect(52,52,W-104,700);
+  if(chy){c.save();c.translate(W/2,520);c.fillStyle="rgba(212,169,55,.16)";for(let a=0;a<36;a++){c.rotate(Math.PI*2/36);c.beginPath();c.moveTo(0,0);c.lineTo(900,-60);c.lineTo(900,60);c.closePath();c.fill()}c.restore()}
   if(sg){c.save();c.globalAlpha=.11;c.filter="brightness(0) invert(1)";c.translate(W-250,520);c.rotate(-.18);c.drawImage(sg,-330,-330,660,660);c.restore()}
-  c.fillStyle="#fbf9f3";c.fillRect(52,720,W-104,H-772);
-  c.fillStyle=tc;c.fillRect(52,712,W-104,14);c.fillStyle=GO2;c.fillRect(52,710,W-104,3);
+  c.fillStyle=chy?"#fbf3dc":"#fbf9f3";c.fillRect(52,720,W-104,H-772);
+  c.fillStyle=chy?"#f06aa8":tc;c.fillRect(52,712,W-104,14);c.fillStyle=GO2;c.fillRect(52,710,W-104,3);
   c.restore();
   c.lineWidth=3;c.strokeStyle="rgba(241,214,138,.7)";rr(c,52,52,W-104,H-104,36);c.stroke();
   // ranking
@@ -1292,9 +1318,10 @@ async function drawCromo(p){
   // escudo SGC grande arriba a la derecha
   if(sg){c.save();c.shadowColor="rgba(0,0,0,.4)";c.shadowBlur=20;c.beginPath();c.arc(W-176,152,80,0,7);c.fillStyle="#fff";c.fill();c.restore();
     c.beginPath();c.arc(W-176,152,80,0,7);c.lineWidth=6;c.strokeStyle=GO;c.stroke();c.save();c.beginPath();c.arc(W-176,152,74,0,7);c.clip();c.drawImage(sg,W-176-74,152-74,148,148);c.restore()}
-  c.textAlign="center";c.fillStyle=GO2;c.font="600 26px Cinzel";c.fillText("SINDICATO GOLF CLUB",W/2-30,150);c.fillStyle="rgba(255,255,255,.7)";c.font="600 20px 'Source Sans 3'";c.fillText("LIGA FORBERRY SINDICATO",W/2-30,182);
+  c.textAlign="center";c.fillStyle=GO2;c.font="600 26px Cinzel";c.fillText(chy?"EDICIÓN CAMPEÓN":"SINDICATO GOLF CLUB",W/2-30,150);c.fillStyle="rgba(255,255,255,.7)";c.font="600 20px 'Source Sans 3'";c.fillText(chy?"SINDICATO GOLF CLUB":"LIGA FORBERRY SINDICATO",W/2-30,182);
+  if(chy){const ry=226,rh=62;g=c.createLinearGradient(0,ry,0,ry+rh);g.addColorStop(0,"#ffe9a6");g.addColorStop(.55,"#d4a937");g.addColorStop(1,"#a87c1c");c.fillStyle=g;c.save();c.shadowColor="rgba(0,0,0,.45)";c.shadowBlur=12;c.fillRect(52,ry,W-104,rh);c.restore();c.fillStyle="#2a1d04";c.font="700 40px Oswald";c.fillText("★  CAMPEÓN "+chy.join(" · ")+"  ★",W/2,ry+46)}
   // foto
-  const cx=W/2,cy=500,R=230;
+  const cx=W/2,cy=chy?520:500,R=chy?200:230;
   c.save();c.shadowColor="rgba(0,0,0,.45)";c.shadowBlur=40;c.shadowOffsetY=14;c.beginPath();c.arc(cx,cy,R+16,0,7);c.fillStyle=GO;c.fill();c.restore();
   c.beginPath();c.arc(cx,cy,R+16,0,7);g=c.createLinearGradient(cx-R,cy-R,cx+R,cy+R);g.addColorStop(0,"#f6e3a1");g.addColorStop(.5,"#c9a03e");g.addColorStop(1,"#f1d68a");c.fillStyle=g;c.fill();
   c.save();c.beginPath();c.arc(cx,cy,R,0,7);c.clip();c.fillStyle="#fff";c.fillRect(cx-R,cy-R,2*R,2*R);
@@ -1311,8 +1338,8 @@ async function drawCromo(p){
   c.font="600 32px 'Source Sans 3'";const tn=strip(nmH(p.team)),tw=c.measureText(tn).width;c.fillStyle=tc;c.beginPath();c.arc(cx-tw/2-20,ly+42,10,0,7);c.fill();c.fillStyle="#6c6a63";c.fillText(tn,cx+6,ly+53);
   // cajas
   const by=ly+84,bh=164,gap=22,bw=(W-200-2*gap)/3;
-  const box=(i,lab,val,sub,dark)=>{const x=100+i*(bw+gap);rr(c,x,by,bw,bh,22);if(dark){const gg=c.createLinearGradient(x,by,x+bw,by+bh);gg.addColorStop(0,"#1b5a3f");gg.addColorStop(1,SG2);c.fillStyle=gg}else c.fillStyle="#efebe0";c.fill();
-    if(dark){c.fillStyle=tc;c.fillRect(x+18,by+bh-7,bw-36,5)}
+  const box=(i,lab,val,sub,dark)=>{const x=100+i*(bw+gap);rr(c,x,by,bw,bh,22);if(dark){const gg=c.createLinearGradient(x,by,x+bw,by+bh);gg.addColorStop(0,chy?"#2a210c":"#1b5a3f");gg.addColorStop(1,SG2);c.fillStyle=gg}else c.fillStyle=chy?"#f3e5bf":"#efebe0";c.fill();
+    if(dark){c.fillStyle=chy?"#f06aa8":tc;c.fillRect(x+18,by+bh-7,bw-36,5)}
     c.fillStyle=dark?GO2:"#7a776e";c.font="700 22px 'Source Sans 3'";c.fillText(lab.toUpperCase(),x+bw/2,by+42);
     c.fillStyle=dark?"#fff":"#141414";const vs=fitText(c,val,bw-30,76,"700 {s}px Oswald");c.fillText(val,x+bw/2,by+48+vs);
     if(sub){c.fillStyle=dark?"rgba(255,255,255,.75)":"#8a877e";c.font="600 22px 'Source Sans 3'";c.fillText(sub,x+bw/2,by+bh-18)}};
@@ -1999,9 +2026,9 @@ const teamAb=t=>TEAMS[t].ab;
 const teamByAb=ab=>TEAM_NAMES.find(t=>TEAMS[t].ab===ab);
 const splitName=n=>{const d=nmH(n).split(" ");return [d[0],d.slice(1).join(" ")||""]};
 function livCard(p,opt={}){const [fn,ln]=splitName(p.name);const cap=CAPITANES[p.team]===p.name;
-  return `<div class="flipc" data-flip="${p.pos}" style="--tc:${TEAMS[p.team].c};--tc2:${TEAMS[p.team].c2||"transparent"}" tabindex="0" role="button" aria-label="Dar la vuelta a la carta de ${esc(title(p.name))}"><div class="flipin">
+  return `<div class="flipc${PALMARES[p.name]?" champc":""}" data-flip="${p.pos}" style="--tc:${TEAMS[p.team].c};--tc2:${TEAMS[p.team].c2||"transparent"}" tabindex="0" role="button" aria-label="Dar la vuelta a la carta de ${esc(title(p.name))}"><div class="flipin">
   <div class="livcard">
-   <div class="lct"><span class="rk" title="Puesto en el Ranking SGC">${rkOf(p.name)}º<small>RANKING SGC</small></span><img class="lwm sgcwm" src="${SGC_GREEN}" alt="" aria-hidden="true"><img class="sgctop" src="${SGC_GREEN}" alt="Sindicato Golf Club">${LOGOS[p.team]?`<img class="crest" src="${LOGOS[p.team]}" alt="">`:""}${photo(p,96)}</div>
+   <div class="lct"><span class="rk" title="Puesto en el Ranking SGC">${rkOf(p.name)}º<small>RANKING SGC</small></span><img class="lwm sgcwm" src="${SGC_GREEN}" alt="" aria-hidden="true">${PALMARES[p.name]?`<i class="foil" aria-hidden="true"></i><div class="chband">★ Campeón ${PALMARES[p.name].join(" · ")} ★</div>`:""}<img class="sgctop" src="${SGC_GREEN}" alt="Sindicato Golf Club">${LOGOS[p.team]?`<img class="crest" src="${LOGOS[p.team]}" alt="">`:""}${photo(p,96)}</div>
    ${cap?`<span class="cap" title="Capitán">C</span>`:""}
    <div class="bot"><span class="fn">${fn}</span><span class="ln">${ln||fn}</span><span class="tmn">${LOGOS[p.team]?`<img src="${LOGOS[p.team]}" alt="">`:`<i></i>`}${opt.sub||nmH(p.team)}</span>
    ${(()=>{const b=bestOf(p.name);return `<div class="lhs"><div class="hcpb"><small>Hándicap</small><b>${fmt(p.hcp)}</b></div><div class="bestb"><small>Mejor puesto</small><b>${b.t}</b><span>${b.y}</span></div></div>`})()}
