@@ -1639,7 +1639,7 @@ function bindTemp(el){
 const EX=[...new Set(SEASONS.flatMap(y=>Object.keys(SS[y].S)))].filter(n=>!P[n]).sort();
 const EXI=Object.fromEntries(EX.map((n,i)=>[n,i]));
 const CHAMP={"IVAN HERRERO":2023,"PEDRO LUIS":2024};
-const exAv=(n,s)=>`<span class="ph" style="width:${s}px;height:${s}px;background:var(--muted);font-size:${Math.round(s*.36)}px">${DISP(n).split(" ").slice(0,2).map(w=>w[0]).join("")}</span>`;
+const exAv=(n,s)=>FOTOS[n]?`<img class="ph" src="${FOTOS[n]}" alt="${esc(DISP(n))}" width="${s}" height="${s}" style="width:${s}px;height:${s}px" loading="lazy">`:`<span class="ph" style="width:${s}px;height:${s}px;background:var(--muted);font-size:${Math.round(s*.36)}px">${DISP(n).split(" ").slice(0,2).map(w=>w[0]).join("")}</span>`;
 function fichaEx(i){
   const n=EX[i]; if(!n) return `<p class="muted">Jugador no encontrado.</p>`;
   const {rows,t}=allTime(n); const s=hcpSeries(n);
