@@ -1233,6 +1233,7 @@ function careerChart(n){
 
 /* ---------- Compartir cromo (imagen 1080x1350 para WhatsApp / Instagram) ---------- */
 const SHARE_ICO='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>';
+let DLNS=null;try{if(window.claude&&typeof window.claude.use==="function")window.claude.use("downloads").then(d=>{DLNS=d}).catch(()=>{})}catch(e){}
 const loadImg=src=>new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return `rgb(${f(r)},${f(g)},${f(b)})`}
@@ -1308,6 +1309,7 @@ async function openShare(pos){
     <div class="sm-b">${canShare?`<button type="button" class="l27-btn" data-sm="share">${SHARE_ICO} Compartir</button>`:""}<a class="l27-btn${canShare?" ghost":""}" href="${url}" download="${fname}">Descargar imagen</a>
     <a class="l27-btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">WhatsApp</a></div>
     <p class="sm-n">${canShare?"Compartir abre WhatsApp, Instagram y el resto de apps de tu móvil.":"Descarga la imagen y súbela a WhatsApp o Instagram. En el móvil también puedes mantener pulsado el cromo para guardarlo."}</p>`;
+  const dlA=m.querySelector("a[download]");if(dlA)dlA.onclick=e=>{if(!DLNS)return;e.preventDefault();DLNS.save({filename:fname,data:blob}).catch(()=>{})};
   const sb=m.querySelector("[data-sm=share]");if(sb)sb.onclick=async()=>{try{await navigator.share({files:[file],title:"Cromo Sindicato Golf Club",text:txt})}catch(e){}};
 }
 document.addEventListener("click",e=>{const s=e.target.closest("[data-share]");if(s){e.preventDefault();e.stopPropagation();openShare(s.dataset.share)}},true);
