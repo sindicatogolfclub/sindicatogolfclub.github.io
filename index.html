@@ -802,6 +802,16 @@ svg.chart{width:100%;height:auto;font-size:11px;fill:var(--muted)}
 @keyframes pkcard{from{opacity:0;transform:translateY(-120px) scale(.45) rotate(var(--r))}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pkout .flipc{animation:none}.pk-face{transition:none}}
 .pkagain{display:flex;justify-content:center;margin-top:14px}
+/* ---------- Instagram en Actualidad ---------- */
+.igb{display:grid;grid-template-columns:minmax(240px,1fr) minmax(326px,560px);gap:28px;align-items:center;margin-top:16px;padding:24px;background:var(--surface,#fff);border:1px solid var(--line);border-radius:4px}
+.igb h3{font-family:var(--display);font-size:1.6rem;line-height:1.15;margin:6px 0 8px}
+.igb p{margin:0 0 16px;color:var(--muted);line-height:1.5}
+.igb-k{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--hi,#b8964a)}
+.igb-a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 20px;border-radius:999px;background:#123d2b;color:#fff!important;text-decoration:none!important;font-weight:600}
+.igb-f{position:relative;min-height:420px;border-radius:4px;overflow:hidden;background:#fff}
+.igb-f iframe{display:block;width:100%;height:480px;border:0}
+@media (max-width:760px){.igb{grid-template-columns:minmax(0,1fr);padding:18px 12px;gap:18px}.igb-f{min-height:360px}}
+.igb.off{grid-template-columns:minmax(0,1fr)}.igb.off .igb-f{display:none}
 </style>
 </head>
 <body>
@@ -1249,7 +1259,7 @@ function ficha(p){
     <div style="display:flex;flex-direction:column;gap:10px">
       <div class="row" style="gap:10px">${badge(p.team,true)}<span class="muted">${nmH(p.team)} · Grupo ${p.g}</span></div>
       <h2>${NOMBRE_COMPLETO[p.name]?esc(NOMBRE_COMPLETO[p.name])+star(p.name):nmH(p.name)}${(DATA.apodos||{})[p.name]?` <span class="muted" style="font-size:.6em;text-transform:none;font-weight:500">«${esc(DATA.apodos[p.name])}»</span>`:""}</h2>
-      <div class="row" style="gap:8px">${PALMARES[p.name]?`<span class="pill pink">★ Campeón ${PALMARES[p.name].join(", ")}</span>`:""}${typeof SOCIOS!=="undefined"&&SOCIOS[p.name]?`<span class="pill">🪪 Socio nº ${SOCIOS[p.name].num}</span>`:""}${typeof CARGOS!=="undefined"&&CARGOS[p.name]?`<a class="pill" href="#directiva" style="text-decoration:none;background:var(--accent);color:var(--accent-ink)">🎖️ ${CARGOS[p.name]} del Sindicato</a>`:""}${CAPITANES[p.team]===p.name?`<span class="pill" style="background:#000;color:#c8ff3a">Ⓒ Capitán de ${nmH(p.team)}</span>`:""}${rookieOf(p.name)?`<a class="pill" href="#records" style="text-decoration:none;background:#e3f4ea;color:#1d6b43">🌱 Novato del año ${rookieOf(p.name)}</a>`:""}<span class="pill" title="Hándicap oficial RFEG consultado el 20/12/2026">Hándicap ${fmt(p.hcp)} · RFEG</span>${(DATA.lic||{})[p.name]?`<span class="pill" title="Número de licencia federativa (RFEG)">Licencia ${DATA.lic[p.name]}</span>`:""}<span class="pill">${p.pos}º global</span><a class="pill" href="#ranking" style="text-decoration:none">${rkOf(p.name)}º Ranking SGC</a><span class="pill">${p.gpos}º del grupo ${p.g}</span><span class="pill">${p.tpos}º de su equipo</span>${poLabel(p)}</div>
+      <div class="row" style="gap:8px">${PALMARES[p.name]?`<span class="pill pink">★ Campeón ${PALMARES[p.name].join(", ")}</span>`:""}${typeof SOCIOS!=="undefined"&&SOCIOS[p.name]?`<span class="pill">🪪 Socio nº ${SOCIOS[p.name].num}</span>`:""}${typeof CARGOS!=="undefined"&&CARGOS[p.name]?`<a class="pill" href="#directiva" style="text-decoration:none;background:var(--accent);color:var(--accent-ink)">🎖️ ${CARGOS[p.name]} del Sindicato</a>`:""}${CAPITANES[p.team]===p.name?`<span class="pill" style="background:#000;color:#c8ff3a">Ⓒ Capitán de ${nmH(p.team)}</span>`:""}${rookieOf(p.name)?`<a class="pill" href="#records" style="text-decoration:none;background:#e3f4ea;color:#1d6b43">🌱 Novato del año ${rookieOf(p.name)}</a>`:""}<span class="pill" title="Hándicap oficial RFEG consultado el 21/12/2026">Hándicap ${fmt(p.hcp)} · RFEG</span>${(DATA.lic||{})[p.name]?`<span class="pill" title="Número de licencia federativa (RFEG)">Licencia ${DATA.lic[p.name]}</span>`:""}<span class="pill">${p.pos}º global</span><a class="pill" href="#ranking" style="text-decoration:none">${rkOf(p.name)}º Ranking SGC</a><span class="pill">${p.gpos}º del grupo ${p.g}</span><span class="pill">${p.tpos}º de su equipo</span>${poLabel(p)}</div>
       ${clubFed(p.name)}
       <div class="row" style="gap:10px"><a class="btn" href="#cara-a-cara" data-h2h="${p.pos}," style="text-decoration:none">Comparar cara a cara</a><button type="button" class="btn ghost" data-share="${p.pos}">${SHARE_ICO} Compartir cromo</button></div>
     </div>
@@ -2262,8 +2272,36 @@ const NEWS=[
 document.addEventListener("click",e=>{const t=e.target.closest(".lr-p[data-p]");if(t)location.hash="jugador-"+t.dataset.p});
 function newsBlock(){
   return `<div class="news"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="nw-h">Actualidad</h2><span class="muted small">Noticias del club</span></div>
-    <div class="nw-g">${NEWS.map((n,i)=>`<a class="nw-c${i===0?" big":""}" href="#${n.h}"><div class="nw-i${n.logo?" lg":""}" style="${n.bg?`background:${n.bg}`:""}"><img src="${n.img()||""}" alt="" loading="lazy"></div><div class="nw-t"><span>${n.f}</span><b>${esc(n.t)}</b><p>${esc(n.x)}</p></div></a>`).join("")}</div></div>`;
+    <div class="nw-g">${NEWS.map((n,i)=>`<a class="nw-c${i===0?" big":""}" href="#${n.h}"><div class="nw-i${n.logo?" lg":""}" style="${n.bg?`background:${n.bg}`:""}"><img src="${n.img()||""}" alt="" loading="lazy"></div><div class="nw-t"><span>${n.f}</span><b>${esc(n.t)}</b><p>${esc(n.x)}</p></div></a>`).join("")}</div>${igBlock()}</div>`;
 }
+/* Últimas publicaciones: perfil incrustado oficial de Instagram, se actualiza solo. Si no carga, queda el enlace. */
+const IG_USER="sindicatogolfclub",IG_URL="https://www.instagram.com/"+IG_USER+"/";
+let igOff=false;
+function igBlock(){
+  setTimeout(igInit,0);
+  return `<div class="igb${igOff?" off":""}" id="igb"><div><span class="igb-k">Instagram</span><h3>Lo último en @${IG_USER}</h3>
+    <p>Las publicaciones más recientes del club: resultados, fichajes y fotos de cada jornada.</p>
+    <a class="igb-a" href="${IG_URL}" target="_blank" rel="noopener">Ver en Instagram</a></div>
+    <div class="igb-f"></div></div>`;
+}
+function igInit(){
+  const b=document.getElementById("igb");if(!b||igOff)return;
+  const box=b.querySelector(".igb-f");
+  const load=()=>{if(box.firstChild)return;
+    const f=document.createElement("iframe");f.src=IG_URL+"embed/";f.title="Últimas publicaciones de @"+IG_USER+" en Instagram";f.setAttribute("scrolling","no");
+    f.dataset.ig="1";box.appendChild(f);
+    setTimeout(()=>{if(f.isConnected&&!f.dataset.ok)b.classList.add("off")},12000)};
+  if(!("IntersectionObserver" in window)){load();return}
+  const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();load()}},{rootMargin:"300px"});o.observe(b);
+}
+window.addEventListener("message",e=>{
+  if(e.origin!=="https://www.instagram.com")return;
+  const f=document.querySelector("iframe[data-ig]");if(!f||e.source!==f.contentWindow)return;
+  let d=e.data;if(typeof d==="string"){try{d=JSON.parse(d)}catch(_){return}}
+  f.dataset.ok="1";f.closest(".igb").classList.remove("off");
+  const h=d&&d.type==="MEASURE"&&d.details&&+d.details.height;if(h>100&&h<3000)f.style.height=h+"px";
+});
+document.addEventListener("securitypolicyviolation",e=>{if(/instagram\.com/.test(e.blockedURI||"")){igOff=true;const b=document.getElementById("igb");if(b)b.classList.add("off")}});
 
 /* ---------- Directiva del club ---------- */
 const DIRECTIVA=["FRANCISCO BAQUERO","ALVARO GUTIERREZ","CARLOS MARTINEZ","OSCAR NAVARRO"];
