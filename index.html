@@ -472,17 +472,17 @@ header #nav{order:2}
 .chero .chs{position:absolute;inset:0}
 .chero .chs{isolation:isolate}
 .chero .chs>*{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform-origin:50% 50%}
-.chero .chs>.on{opacity:1;z-index:1;transition:opacity 1.4s linear}
-.chero .chs>.was{opacity:1;animation:chsale 0s 1.4s forwards}
+.chero .chs>.on{opacity:1;z-index:1;transition:opacity 2s linear}
+.chero .chs>.was{opacity:1;animation:chsale 0s 2s forwards}
 .chero .chs>video{object-fit:cover;object-position:50% 50%;background:#123d2b}
 .chero .chs>video.on{transition-duration:.5s}
 @keyframes chsale{to{opacity:0}}
 @keyframes chzoom{from{transform:scale(1.06)}to{transform:none}}
-.chero .chs>.on:not(video){animation:chzoom 8.4s linear both}
-.chero .chs>.was:not(video){animation:chzoom 8.4s linear both,chsale 0s 1.4s forwards}
+.chero .chs>.on:not(video){animation:chzoom 12s linear both}
+.chero .chs>.was:not(video){animation:chzoom 12s linear both,chsale 0s 2s forwards}
 .chero .chg .chg-bg{filter:blur(28px) brightness(.7);transform:scale(1.15)}
 .chero .chg .chg-fg{object-fit:contain}
-.chero .ch-box,.chero:after{transition:opacity .8s linear 1.1s}
+.chero .ch-box,.chero:after{transition:opacity .9s linear 1.7s}
 .chero.limpia .ch-box,.chero.limpia:after{opacity:0;transition:opacity .5s linear}
 @media (prefers-reduced-motion:reduce){.chero .chs>.on:not(video){animation:none}}
 .chero .ch-box{display:inline-flex;flex-direction:column;align-items:center;text-align:center}
@@ -2235,7 +2235,7 @@ function vInicio(){
   <div class="cband"><img src="img/next-tee.jpg" alt="Cartel Next Tee en el campo de Mataleñas con Santander al fondo" loading="lazy"><div class="cb-t"><span class="eyebrow" style="color:#e9d6a0">Nuestro campo</span><h2>Mataleñas</h2></div></div>`;
   if(pase){el.querySelector(".chero").replaceWith(pase);if(pase.reanuda)pase.reanuda()}else paseGo(el.querySelector(".chero"));
 }
-/* Pase de la portada: fotos con fundido y, tras la primera, el vídeo de la liga (sin sonido).
+/* Pase de la portada: 10 s por foto con fundido y el vídeo de la liga (14 s, sin sonido) tras la primera y a mitad de vuelta.
    En móvil se usa la versión cuadrada. Si el vídeo no puede reproducirse, sale su imagen final con el logo. */
 function paseGo(box){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
@@ -2243,24 +2243,24 @@ function paseGo(box){
   const m=matchMedia("(max-width:620px)").matches?"-m":"";
   let i=0,act=fotos[0],toca=true,listo=false,fija=false,tm=0;
   const cita=(f,ms)=>{clearTimeout(tm);tm=setTimeout(f,ms)};
-  const cierre=()=>{if(fija)return;fija=true;v.poster="img/liga-cierre"+m+".webp";v.removeAttribute("src");v.load()};
+  const cierre=()=>{if(fija)return;fija=true;v.poster="img/liga-cierre"+m+".webp?v=2";v.removeAttribute("src");v.load()};
   const pon=(n,limpia)=>{sl.querySelectorAll(".was").forEach(x=>x.classList.remove("was"));act.classList.replace("on","was");n.classList.remove("was");n.classList.add("on");act=n;box.classList.toggle("limpia",limpia)};
-  const rueda=()=>{v.play().catch(()=>{if(!v.isConnected||document.hidden)return;cierre();cita(sig,6000)});cita(sig,10500)};
+  const rueda=()=>{v.play().catch(()=>{if(!v.isConnected||document.hidden)return;cierre();cita(sig,9000)});cita(sig,((v.duration||14)+4)*1000)};
   const sig=()=>{
     if(!box.offsetParent||document.hidden){cita(sig,1000);return}
-    if(toca&&(listo||fija)){toca=false;pon(v,true);if(fija)cita(sig,6000);else cita(rueda,450);return}
-    i=(i+1)%fotos.length;if(!i)toca=true;
-    pon(fotos[i],fotos[i].classList.contains("chg"));cita(sig,7000)};
+    if(toca&&(listo||fija)){toca=false;pon(v,true);if(fija)cita(sig,9000);else cita(rueda,450);return}
+    i=(i+1)%fotos.length;if(!i||i===fotos.length/2)toca=true;
+    pon(fotos[i],fotos[i].classList.contains("chg"));cita(sig,10000)};
   v.muted=true;
   v.addEventListener("error",()=>{if(v.getAttribute("src"))cierre()});
   v.addEventListener("ended",()=>{if(act===v)cita(sig,200)});
   const carga=()=>{
     if((navigator.connection||{}).saveData){cierre();return}
-    v.preload="auto";v.src="img/liga-video"+m+".mp4";
+    v.preload="auto";v.src="img/liga-video"+m+".mp4?v=2";
     v.play().then(()=>{v.pause();v.currentTime=0;listo=true}).catch(e=>{if(e.name==="NotAllowedError")cierre();else if(v.getAttribute("src"))v.addEventListener("canplay",()=>{listo=true},{once:true})})};
   if(document.readyState==="complete")carga();else addEventListener("load",carga,{once:true});
   box.reanuda=()=>{if(act===v&&!fija){if(v.ended)cita(sig,200);else rueda()}};
-  cita(sig,5600);
+  cita(sig,7000);
 }
 
 
